@@ -35,6 +35,7 @@ import {
   X,
 } from 'lucide-react';
 import Nav from '@/components/Nav';
+import { PaymentPartnersStrip } from '@/components/PaymentPartners';
 import Footer from '@/components/Footer';
 import { useLang } from '@/lib/LanguageProvider';
 import {
@@ -633,6 +634,10 @@ export default function StudentPayPage() {
                   <Shield size={12} className="text-green" />
                   {c.landing.trustBadge}
                 </div>
+
+                {/* Partner trust strip — the "about to type a card number"
+                    moment is where showing licensed rails matters most. */}
+                <PaymentPartnersStrip />
               </form>
             </>
           )}

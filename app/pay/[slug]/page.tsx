@@ -18,6 +18,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { PaymentPartnersStrip } from '@/components/PaymentPartners';
 import { ArrowRight, Search, Shield, GraduationCap, Loader2, AlertCircle } from 'lucide-react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -254,6 +255,13 @@ export default function PayLandingPage() {
             <p className="text-sm text-muted mt-6 leading-relaxed max-w-lg mx-auto">
               {c.landing.about}
             </p>
+          </div>
+
+          {/* Partner trust strip — shown just below the student-lookup
+              form so first-time payers see the licensed rails their
+              money will flow through before they type a card number. */}
+          <div className="mt-8">
+            <PaymentPartnersStrip />
           </div>
         </section>
 

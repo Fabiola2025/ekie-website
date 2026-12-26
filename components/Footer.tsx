@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useLang } from '@/lib/LanguageProvider';
+import { PaymentPartnersFooterStrip } from './PaymentPartners';
 
 export default function Footer() {
   const { t } = useLang();
@@ -9,6 +10,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#002820] text-white/70 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <PaymentPartnersFooterStrip />
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div>
