@@ -130,6 +130,10 @@ export async function initiatePayment(input: {
   payerName: string;
   payerPhone: string;
   payerEmail?: string;
+  // Phase 3c / bilingual — payer's language toggle on the pay page.
+  // Backend stores this in metadata.lang so the receipt email AND any
+  // future refund notification are sent in the payer's chosen language.
+  lang?: 'en' | 'fr';
 }): Promise<PayInitResponse> {
   const res = await fetch(`${API_URL}/api/payments/initiate-web`, {
     method: 'POST',
@@ -142,6 +146,7 @@ export async function initiatePayment(input: {
       payerName: input.payerName,
       payerPhone: input.payerPhone,
       payerEmail: input.payerEmail || undefined,
+      lang: input.lang || undefined,
     }),
   });
 

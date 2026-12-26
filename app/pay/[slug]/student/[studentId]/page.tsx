@@ -295,6 +295,10 @@ export default function StudentPayPage() {
         payerName: payerName.trim(),
         payerPhone: payerPhone.trim(),
         payerEmail: payerEmail.trim() || undefined,
+        // Pass the page's active language ('fr' | 'en' from useLang above)
+        // so the receipt + any future refund notification are sent in the
+        // payer's chosen language (ekie-api bilingual commit da10834).
+        lang,
       });
       if (!res.success || !res.paymentUrl) {
         setSubmitError(res.message || 'Payment could not be started. Please try again.');
