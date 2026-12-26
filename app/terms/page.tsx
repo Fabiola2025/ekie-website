@@ -8,195 +8,219 @@ export default function TermsPage() {
 
   const en = (
     <>
-      <h2>1. Acceptance</h2>
-      <p>By creating an account or using Ékié, you agree to these Terms of Service. If you do not agree, please do not use the service.</p>
+      <h2>1. Who we are</h2>
+      <p>Ékié is operated by <strong>EKIE LTD</strong>, a limited company registered in Cameroon (RCCM number on request). References to &ldquo;Ékié&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo; in these Terms mean EKIE LTD. References to &ldquo;you&rdquo; or &ldquo;User&rdquo; mean any person or entity using our mobile application, website, or admin portal.</p>
+      <p>Contact: <a href="mailto:legal@myekie.com" className="text-green font-medium">legal@myekie.com</a></p>
 
-      <h2>2. Who can use Ékié</h2>
+      <h2>2. Acceptance of these Terms</h2>
+      <p>By creating an account, logging in, or using any part of the Ékié platform, you accept these Terms of Service in full. If you do not accept these Terms, do not use the platform.</p>
+      <p>We may update these Terms from time to time. We will give you at least <strong>15 days&apos; notice</strong> of material changes by email, SMS, or in-app notification. Continued use of the platform after that notice period means you accept the updated Terms.</p>
+
+      <h2>3. The services we provide</h2>
+      <p>Ékié is a financial-services platform connecting the Cameroonian diaspora with Cameroon-based service providers. The services include:</p>
       <ul>
-        <li>You must be 18 or older.</li>
-        <li>You must provide accurate information when creating your account and keep it up to date.</li>
-        <li>Vendors and service providers must be legally authorised to operate a business in Cameroon or in the country where they offer services through our platform.</li>
-        <li>If you add beneficiaries (children, family members, students), you must have the right to act on their behalf for the transaction in question.</li>
+        <li><strong>School fees payment</strong> — paying fees owed to partner schools on behalf of a named student, in local currency (XAF), funded from anywhere in the world by card or mobile money.</li>
+        <li><strong>Marketplace</strong> — ordering goods (care packages, groceries, household items) from vetted Cameroon-based vendors, with pickup by a named beneficiary.</li>
+        <li><strong>Service bookings</strong> — scheduling hospital visits, legal consultations, or other professional services for a named beneficiary.</li>
+        <li><strong>Related notifications</strong> — push, SMS, and email notifications tied to the transactions above.</li>
+      </ul>
+      <p>Not every service is available to every user in every geography. We will tell you which services are available to you when you set up your account.</p>
+
+      <h2>4. Who may use Ékié</h2>
+      <p>You may use Ékié only if you:</p>
+      <ul>
+        <li>are at least <strong>18 years old</strong>;</li>
+        <li>have the legal capacity to enter into a binding contract;</li>
+        <li>live or operate in a country we serve (currently the United States, Canada, France, Germany, the United Kingdom, and Cameroon — the current list is maintained in the app);</li>
+        <li>are not on any sanctions, embargo, or anti-money-laundering (AML) watch list;</li>
+        <li>are not acting on behalf of someone else without that person&apos;s consent.</li>
       </ul>
 
-      <h2>3. About Ékié</h2>
-      <p>Ékié is a payment coordination and non-custodial orchestration platform. We help senders pay verified recipients directly for specific outcomes (school fees, foodstuffs, bookings, construction materials, pharmacy) and help families coordinate contributions through Care Circles. Ékié is operated by EKIE LTD (Yaoundé, Cameroon, D-U-N-S 369982596).</p>
-      <p><strong>Important: Ékié never holds user funds.</strong> Funds move from you, through licensed payment processors, to the recipient&apos;s account. For Akao contributions, funds are held by a licensed financial-institution partner, not by Ékié.</p>
+      <h2>5. Your account</h2>
+      <p>You create an account by giving us your full name, phone number, email address, and a PIN. You confirm that the information you give is true, current, and complete, and you agree to keep it up to date.</p>
+      <p>You are responsible for keeping your PIN and any device sign-in secret. Tell us immediately at <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a> if you believe someone else is using your account.</p>
+      <p>We may require additional verification (&ldquo;KYC&rdquo;) before enabling certain services, in particular higher-value payments, international transfers, or vendor payouts. KYC checks are carried out directly by us or by our licensed partners (Flutterwave, CinetPay, Africa&apos;s Talking, Akao). You agree to provide the documents and information reasonably requested.</p>
 
-      <h2>4. Your account</h2>
-      <p>You are responsible for:</p>
+      <h2>6. Payments, fees, and settlement</h2>
+      <p>Payments on Ékié are collected by one of two licensed payment service providers:</p>
       <ul>
-        <li>Keeping your login credentials (PIN, biometric, phone number) secure</li>
-        <li>All activity under your account</li>
-        <li>Providing accurate information and updating it when it changes</li>
-        <li>Any beneficiary data you provide</li>
+        <li><strong>Flutterwave</strong> — for card payments and diaspora mobile-money collections.</li>
+        <li><strong>CinetPay</strong> — for Cameroon-local mobile-money collections (Orange Money, MTN MoMo).</li>
+      </ul>
+      <p>Our fees are displayed on the payment screen <strong>before</strong> you authorize the payment. They are added on top of the amount you are sending (for example, if you pay 20,000 XAF of school fees with a 3% diaspora fee, your card is charged 20,600 XAF). The processor&apos;s own card or MoMo fee may also appear separately, depending on the rail.</p>
+      <p>Vendor payouts are made via CinetPay Transfer (local MoMo) or, where applicable, by bank transfer. Payouts are settled on a <strong>T+5 business days</strong> schedule for card-funded orders (reflecting Flutterwave&apos;s settlement cycle) and <strong>T+1 business day</strong> for local MoMo-funded orders. Pending settlement is shown to vendors in the vendor dashboard.</p>
+
+      <h2>7. Refunds</h2>
+      <p>Refunds are governed by our <a href="/refund-policy" className="text-green font-medium underline">Refund Policy</a>, which forms part of these Terms. The headline rules:</p>
+      <ul>
+        <li><strong>Marketplace orders not picked up within 48 hours</strong> are automatically refunded to the original payment method.</li>
+        <li><strong>Completed services</strong> (school fees transferred to the school, consultations attended, goods collected) are not refundable, except where the law requires otherwise.</li>
+        <li>Refunds return to the original payment method within <strong>1–3 business days</strong> for CinetPay (local MoMo) and <strong>5–7 business days</strong> for Flutterwave (cards, diaspora MoMo).</li>
       </ul>
 
-      <h2>5. Features</h2>
-      <p><strong>School Fees.</strong> You pay a verified school directly for a named student&apos;s tuition or related fees. Funds go to the school, not to Ékié.</p>
-      <p><strong>Skip the Queue.</strong> You pre-pay a verified vendor for a specific item or service; the vendor confirms with a photo on pickup. Your purchase is complete when the pickup is confirmed.</p>
-      <p><strong>Bookings.</strong> You book services (travel, health, home services, cakes, tables and more) through verified providers. Terms specific to each booking are set by the provider.</p>
-      <p><strong>Marketplace.</strong> You buy from vetted vendors. Each vendor is responsible for their own products, descriptions, pricing and delivery. Ékié provides the discovery and payment layer.</p>
-      <p><strong>Akao.</strong> A daily contribution feature. Funds you contribute are held by a licensed financial-institution partner, not by Ékié. You may withdraw contributions in line with the plan terms. Ékié is not a bank, is not licensed to accept deposits, and does not pay interest.</p>
-      <p><strong>Care Circles.</strong> You and other members coordinate shared contributions toward a beneficiary. Each member is responsible for their own contribution. Ékié provides the coordination and tracking layer only.</p>
-      <p><strong>Vendors and schools.</strong> Vendors, service providers, and school partners are also subject to a separate Vendor Agreement or School Partnership Agreement at onboarding, which covers business-specific terms including payout schedules, service levels, and data handling in the vendor and school portals.</p>
-
-      <h2>6. Payments and fees</h2>
-      <p>Payments are processed by <strong>CinetPay</strong> for mobile money in Cameroon (<strong>MTN Mobile Money</strong> and <strong>Orange Money</strong>). International card payments and cross-border payouts are processed through additional licensed payment partners regulated under their respective jurisdictions; these partners are listed in our Privacy Policy and may change as the service expands. Ékié&apos;s own fees are disclosed at checkout and on our pricing page.</p>
-      <p>Refunds depend on the vendor&apos;s or provider&apos;s refund policy. For disputes, see §9.</p>
-
-      <h2>7. Acceptable use</h2>
-      <p>You may not:</p>
+      <h2>8. Your obligations</h2>
+      <p>You agree not to:</p>
       <ul>
-        <li>Use Ékié for any illegal activity, including money laundering or terrorism financing</li>
-        <li>Post false, misleading or harmful content</li>
-        <li>Impersonate any person or organisation</li>
-        <li>Create multiple accounts to evade restrictions</li>
-        <li>Attempt to probe, scan or breach our systems</li>
-        <li>Use automated means (bots, scrapers) to access the service without written permission</li>
-        <li>Harass, threaten or exploit other users</li>
+        <li>give false or misleading information at any point;</li>
+        <li>use Ékié to launder money, finance terrorism, or evade sanctions;</li>
+        <li>use Ékié for any illegal purpose under Cameroonian law or the law of your country of residence;</li>
+        <li>resell or redistribute our services without our written agreement;</li>
+        <li>attempt to interfere with the platform&apos;s security, availability, or integrity (including by scraping, reverse-engineering, or injecting malicious code);</li>
+        <li>initiate a chargeback for a transaction you authorized and that was delivered as described — we treat this as fraud and may suspend the account and pursue recovery.</li>
       </ul>
 
-      <h2>8. Suspension and termination</h2>
-      <p>We may suspend or close accounts that:</p>
+      <h2>9. Vendor-specific terms</h2>
+      <p>If you have been onboarded as a vendor, additional terms apply:</p>
       <ul>
-        <li>Violate these Terms</li>
-        <li>Are suspected of fraud, abuse, or money laundering</li>
-        <li>Pose a risk to other users or to the platform</li>
-        <li>Have been inactive for extended periods (we will notify you first where feasible)</li>
+        <li>You must complete vendor KYC (business registration, ID, bank or MoMo account for payouts) before going live.</li>
+        <li>Marketplace orders have a <strong>48-hour pickup window</strong>. We send a reminder at the halfway mark (24 hours). If the beneficiary has not collected within 48 hours, the order is cancelled and the buyer refunded, and your payout for that order does not happen.</li>
+        <li>You must mark pickup via the vendor app&apos;s scan flow or the in-app confirmation. We treat the scan as proof of pickup.</li>
+        <li>You accept the fee schedule in force at the time of each order. We give at least 15 days&apos; notice of changes to the fee schedule.</li>
       </ul>
-      <p>You may close your account at any time; see our Privacy Policy for how long data is retained after closure.</p>
 
-      <h2>9. Dispute resolution</h2>
-      <p>If you have a dispute:</p>
-      <ol className="list-decimal pl-6 space-y-1.5 my-3 text-[15px] leading-relaxed">
-        <li>First, contact the vendor or provider directly through the app.</li>
-        <li>If unresolved, contact Ékié at <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a>; we will try to mediate within 15 business days.</li>
-        <li>If still unresolved, disputes are subject to the courts of Yaoundé, Cameroon.</li>
-      </ol>
+      <h2>10. Intellectual property</h2>
+      <p>All content on the platform (brand, logo, text, graphics, software, design) belongs to EKIE LTD or its licensors. You may not copy, modify, redistribute, or create derivative works from it without our written permission. You keep ownership of any content you post to the platform (product listings, profile photos, etc.), but you grant us a worldwide, royalty-free licence to use that content to operate the service.</p>
 
-      <h2>10. Limitation of liability</h2>
-      <p>Ékié provides the platform &quot;as is.&quot; To the fullest extent permitted by law, Ékié is only liable for damages <strong>directly caused by Ékié&apos;s negligence or willful misconduct</strong>.</p>
-      <p><strong>We are not liable for:</strong></p>
+      <h2>11. Limitation of liability</h2>
+      <p>Within the limits of Cameroonian law, our total liability to you under these Terms (whether in contract, tort, statute, or otherwise) is capped at the total amount of fees you have paid to Ékié in the twelve (12) months before the event giving rise to the claim.</p>
+      <p>We are not liable for indirect, incidental, or consequential losses, loss of profit, loss of data, or loss of opportunity, even if we were aware such losses were possible. Nothing in these Terms limits our liability for fraud, wilful misconduct, or any liability that cannot be excluded under Cameroonian law.</p>
+      <p>Partner service providers (schools, hospitals, marketplace vendors, professional service providers) are independent third parties. We are not responsible for the quality, timing, or lawfulness of the service they deliver to you; we are responsible for operating the payment and coordination layer.</p>
+
+      <h2>12. Indemnification</h2>
+      <p>You agree to indemnify and hold EKIE LTD and its officers, employees, and partners harmless from any claim, loss, or expense (including reasonable legal fees) arising from your breach of these Terms, your misuse of the platform, or your infringement of a third party&apos;s rights.</p>
+
+      <h2>13. Suspension and termination</h2>
+      <p>We may suspend or close your account, with or without notice, if:</p>
       <ul>
-        <li>Fraud, non-delivery, misconduct or quality issues attributable to vendors, service providers, schools, or other users</li>
-        <li>Failure, malfunction or delay of mobile networks, SMS gateways, internet connectivity, or third-party payment processors (including CinetPay and any additional licensed payment partners used by the service)</li>
-        <li>Losses arising from you sharing your PIN, biometric, phone, device or login credentials with any person</li>
-        <li>Force majeure events (natural disasters, strikes, pandemics, government action, war)</li>
-        <li>Regulatory changes outside Ékié&apos;s control</li>
-        <li>Currency fluctuations, exchange-rate movements or inflation</li>
-        <li>Indirect, incidental, consequential or punitive damages; loss of profits, data, goodwill or opportunity</li>
+        <li>you breach these Terms;</li>
+        <li>we are required to do so by law, by a regulator, or by a court;</li>
+        <li>we reasonably believe your account is being used for fraud, money laundering, or other illegal activity;</li>
+        <li>your KYC or other required documentation is incomplete or inconsistent.</li>
       </ul>
-      <p>Where we are liable, our total liability for any claim is limited to the <strong>greater</strong> of: (a) the fees you paid to Ékié in the 12 months preceding the incident, or (b) <strong>500,000 XAF (approximately $850)</strong>.</p>
-      <p><strong>Claim process.</strong> Claims must be made in writing to <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a> within <strong>30 days</strong> of the incident, with specific details, supporting evidence and the amount claimed. You bear the burden of proving the loss and that it was directly caused by Ékié. Claims not meeting these requirements will not be considered.</p>
-      <p><strong>No class actions.</strong> Each claim must be brought individually. No aggregated or class claims are permitted.</p>
-      <p><strong>Bad-faith claims.</strong> Ékié reserves the right to suspend or terminate the accounts of users who repeatedly file unsubstantiated claims or act in bad faith.</p>
+      <p>You may close your account at any time by writing to <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a>. Pending transactions and outstanding payouts will be settled in accordance with these Terms before the account is closed.</p>
 
-      <h2>11. Governing law</h2>
-      <p>These Terms are governed by the laws of the Republic of Cameroon. Disputes are subject to the courts of Yaoundé, Cameroon.</p>
+      <h2>14. Governing law and dispute resolution</h2>
+      <p>These Terms are governed by the laws of the <strong>Republic of Cameroon</strong> and the applicable <strong>OHADA</strong> instruments. Any dispute arising out of or in connection with these Terms will first be referred to good-faith mediation. If mediation fails within 30 days, the dispute will be submitted to the competent <strong>Courts of Douala</strong>.</p>
+      <p>Nothing in this clause limits any mandatory consumer protection right you have under the law of your country of residence.</p>
 
-      <h2>12. Changes to these Terms</h2>
-      <p>We may update these Terms. Material changes will be communicated in-app and by email at least 30 days before taking effect, where feasible. Your continued use of Ékié after the effective date constitutes acceptance.</p>
+      <h2>15. Changes to these Terms</h2>
+      <p>We may update these Terms. The &ldquo;last updated&rdquo; date at the top shows the version in force. Material changes take effect 15 days after we notify you.</p>
 
-      <h2>13. Contact</h2>
-      <p>General questions: <a href="mailto:hello@myekie.com" className="text-green font-medium">hello@myekie.com</a>. Legal and formal notices: <a href="mailto:admin@myekie.com" className="text-green font-medium">admin@myekie.com</a>.</p>
+      <h2>16. Contact</h2>
+      <ul>
+        <li><strong>General</strong>: <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a></li>
+        <li><strong>Legal / data protection</strong>: <a href="mailto:legal@myekie.com" className="text-green font-medium">legal@myekie.com</a></li>
+        <li><strong>Security / incident reporting</strong>: <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a></li>
+      </ul>
     </>
   );
 
   const fr = (
     <>
-      <h2>1. Acceptation</h2>
-      <p>En créant un compte ou en utilisant Ékié, vous acceptez ces Conditions d&apos;utilisation. Si vous n&apos;êtes pas d&apos;accord, veuillez ne pas utiliser le service.</p>
+      <h2>1. Qui nous sommes</h2>
+      <p>Ékié est exploitée par <strong>EKIE LTD</strong>, une société à responsabilité limitée immatriculée au Cameroun (numéro RCCM disponible sur demande). Les termes «&nbsp;Ékié&nbsp;», «&nbsp;nous&nbsp;» ou «&nbsp;notre&nbsp;» dans les présentes Conditions désignent EKIE LTD. Les termes «&nbsp;vous&nbsp;» ou «&nbsp;Utilisateur&nbsp;» désignent toute personne physique ou morale utilisant notre application mobile, notre site web ou notre portail d&apos;administration.</p>
+      <p>Contact&nbsp;: <a href="mailto:legal@myekie.com" className="text-green font-medium">legal@myekie.com</a></p>
 
-      <h2>2. Qui peut utiliser Ékié</h2>
+      <h2>2. Acceptation des présentes Conditions</h2>
+      <p>En créant un compte, en vous connectant ou en utilisant toute partie de la plateforme Ékié, vous acceptez intégralement les présentes Conditions Générales d&apos;Utilisation. Si vous n&apos;acceptez pas ces Conditions, n&apos;utilisez pas la plateforme.</p>
+      <p>Nous pouvons mettre à jour ces Conditions de temps à autre. Nous vous notifierons toute modification substantielle au moins <strong>15 jours</strong> à l&apos;avance, par e-mail, SMS ou notification in-app. Toute utilisation continue de la plateforme après ce délai vaut acceptation des Conditions mises à jour.</p>
+
+      <h2>3. Les services que nous proposons</h2>
+      <p>Ékié est une plateforme de services financiers qui met en relation la diaspora camerounaise avec des prestataires basés au Cameroun. Les services incluent&nbsp;:</p>
       <ul>
-        <li>Vous devez avoir 18 ans ou plus.</li>
-        <li>Vous devez fournir des informations exactes lors de la création de votre compte et les maintenir à jour.</li>
-        <li>Les commerçants et prestataires de services doivent être légalement autorisés à exploiter une entreprise au Cameroun ou dans le pays où ils offrent leurs services via notre plateforme.</li>
-        <li>Si vous ajoutez des bénéficiaires (enfants, membres de la famille, étudiants), vous devez avoir le droit d&apos;agir en leur nom pour la transaction en question.</li>
+        <li><strong>Paiement des frais de scolarité</strong> — règlement en francs CFA (XAF) des frais dus à nos écoles partenaires pour un·e élève désigné·e, depuis n&apos;importe où dans le monde, par carte bancaire ou mobile money.</li>
+        <li><strong>Marketplace</strong> — commande de biens (colis de soins, courses, articles ménagers) auprès de vendeurs camerounais vérifiés, avec retrait par un·e bénéficiaire désigné·e.</li>
+        <li><strong>Prises de rendez-vous</strong> — réservation de consultations hospitalières, juridiques ou d&apos;autres services professionnels pour un·e bénéficiaire désigné·e.</li>
+        <li><strong>Notifications associées</strong> — notifications push, SMS et e-mail liées aux transactions ci-dessus.</li>
+      </ul>
+      <p>Tous les services ne sont pas disponibles pour tous les utilisateurs dans toutes les géographies. Nous vous indiquerons quels services sont disponibles pour vous lors de la création de votre compte.</p>
+
+      <h2>4. Qui peut utiliser Ékié</h2>
+      <p>Vous pouvez utiliser Ékié uniquement si vous&nbsp;:</p>
+      <ul>
+        <li>avez au moins <strong>18 ans</strong>&nbsp;;</li>
+        <li>avez la capacité juridique de conclure un contrat&nbsp;;</li>
+        <li>résidez ou opérez dans un pays que nous desservons (actuellement les États-Unis, le Canada, la France, l&apos;Allemagne, le Royaume-Uni et le Cameroun — la liste à jour est maintenue dans l&apos;application)&nbsp;;</li>
+        <li>ne figurez sur aucune liste de sanctions, d&apos;embargo ou de surveillance anti-blanchiment&nbsp;;</li>
+        <li>n&apos;agissez pas pour le compte d&apos;une tierce personne sans son consentement.</li>
       </ul>
 
-      <h2>3. À propos d&apos;Ékié</h2>
-      <p>Ékié est une plateforme de coordination de paiements et d&apos;orchestration non-dépositaire. Nous aidons les expéditeurs à payer directement des bénéficiaires vérifiés pour des résultats spécifiques (frais de scolarité, alimentation, réservations, matériaux de construction, pharmacie) et aidons les familles à coordonner les contributions via les Cercles de Soin. Ékié est exploité par EKIE LTD (Yaoundé, Cameroun, D-U-N-S 369982596).</p>
-      <p><strong>Important : Ékié ne détient jamais les fonds des utilisateurs.</strong> Les fonds passent de vous, via les processeurs de paiement agréés, vers le compte du destinataire. Pour les contributions Akao, les fonds sont détenus par un partenaire institutionnel financier agréé, et non par Ékié.</p>
+      <h2>5. Votre compte</h2>
+      <p>Vous créez un compte en nous fournissant votre nom complet, votre numéro de téléphone, votre adresse e-mail et un code PIN. Vous confirmez que les informations fournies sont exactes, actuelles et complètes, et vous vous engagez à les tenir à jour.</p>
+      <p>Vous êtes responsable de la confidentialité de votre PIN et de vos sessions sur vos appareils. Signalez-nous immédiatement à <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a> tout usage non autorisé suspecté de votre compte.</p>
+      <p>Nous pouvons exiger une vérification supplémentaire («&nbsp;KYC&nbsp;») avant d&apos;activer certains services, notamment les paiements de valeur élevée, les transferts internationaux ou les versements aux vendeurs. Les vérifications KYC sont effectuées directement par nous ou par nos partenaires agréés (Flutterwave, CinetPay, Africa&apos;s Talking, Akao). Vous vous engagez à fournir les documents et informations raisonnablement demandés.</p>
 
-      <h2>4. Votre compte</h2>
-      <p>Vous êtes responsable de :</p>
+      <h2>6. Paiements, frais et règlement</h2>
+      <p>Les paiements sur Ékié sont collectés par l&apos;un de nos deux prestataires de services de paiement agréés&nbsp;:</p>
       <ul>
-        <li>Garder vos identifiants de connexion (PIN, biométrie, numéro de téléphone) sécurisés</li>
-        <li>Toute activité sur votre compte</li>
-        <li>Fournir des informations exactes et les mettre à jour lorsqu&apos;elles changent</li>
-        <li>Toutes les données de bénéficiaires que vous fournissez</li>
+        <li><strong>Flutterwave</strong> — pour les paiements par carte et le mobile money diaspora.</li>
+        <li><strong>CinetPay</strong> — pour le mobile money local au Cameroun (Orange Money, MTN MoMo).</li>
+      </ul>
+      <p>Nos frais sont affichés sur l&apos;écran de paiement <strong>avant</strong> que vous n&apos;autorisiez la transaction. Ils sont ajoutés en sus du montant que vous envoyez (par exemple, pour un paiement de 20&nbsp;000 XAF de frais de scolarité avec 3&nbsp;% de frais diaspora, votre carte est débitée de 20&nbsp;600 XAF). Les frais propres au processeur (carte ou MoMo) peuvent apparaître séparément selon le canal utilisé.</p>
+      <p>Les versements aux vendeurs sont effectués via CinetPay Transfer (MoMo local) ou, le cas échéant, par virement bancaire. Les versements sont réglés selon un calendrier <strong>J+5 jours ouvrés</strong> pour les commandes financées par carte (reflétant le cycle de règlement Flutterwave) et <strong>J+1 jour ouvré</strong> pour les commandes financées par MoMo local. Le règlement en attente est visible par les vendeurs dans leur tableau de bord.</p>
+
+      <h2>7. Remboursements</h2>
+      <p>Les remboursements sont régis par notre <a href="/refund-policy" className="text-green font-medium underline">Politique de Remboursement</a>, qui fait partie intégrante des présentes Conditions. En résumé&nbsp;:</p>
+      <ul>
+        <li><strong>Les commandes marketplace non retirées dans les 48 heures</strong> sont automatiquement remboursées sur le moyen de paiement d&apos;origine.</li>
+        <li><strong>Les services effectués</strong> (frais de scolarité transférés à l&apos;école, consultations honorées, biens retirés) ne sont pas remboursables, sauf obligation légale contraire.</li>
+        <li>Les remboursements reviennent sur le moyen de paiement d&apos;origine sous <strong>1 à 3 jours ouvrés</strong> pour CinetPay (MoMo local) et <strong>5 à 7 jours ouvrés</strong> pour Flutterwave (cartes, MoMo diaspora).</li>
       </ul>
 
-      <h2>5. Fonctionnalités</h2>
-      <p><strong>Frais de scolarité.</strong> Vous payez directement à une école vérifiée les frais de scolarité ou associés d&apos;un étudiant nommé. Les fonds vont à l&apos;école, pas à Ékié.</p>
-      <p><strong>Skip the Queue (Éviter la file).</strong> Vous prépayez un commerçant vérifié pour un article ou un service spécifique ; le commerçant confirme par une photo lors du retrait. Votre achat est terminé lorsque le retrait est confirmé.</p>
-      <p><strong>Réservations.</strong> Vous réservez des services (voyage, santé, services à domicile, gâteaux, tables et plus) via des prestataires vérifiés. Les conditions spécifiques à chaque réservation sont définies par le prestataire.</p>
-      <p><strong>Marketplace.</strong> Vous achetez auprès de commerçants sélectionnés. Chaque commerçant est responsable de ses propres produits, descriptions, prix et livraison. Ékié fournit la couche de découverte et de paiement.</p>
-      <p><strong>Akao.</strong> Une fonctionnalité de contribution quotidienne. Les fonds que vous contribuez sont détenus par un partenaire institutionnel financier agréé, et non par Ékié. Vous pouvez retirer les contributions conformément aux conditions du plan. Ékié n&apos;est pas une banque, n&apos;est pas agréé pour accepter des dépôts, et ne verse pas d&apos;intérêts.</p>
-      <p><strong>Cercles de Soin.</strong> Vous et d&apos;autres membres coordonnez des contributions partagées envers un bénéficiaire. Chaque membre est responsable de sa propre contribution. Ékié fournit uniquement la couche de coordination et de suivi.</p>
-      <p><strong>Commerçants et écoles.</strong> Les commerçants, prestataires de services et partenaires scolaires sont également soumis à un Contrat Commerçant ou à un Accord de Partenariat Scolaire distinct lors de l&apos;intégration, qui couvre les conditions commerciales spécifiques, y compris les calendriers de versement, les niveaux de service et le traitement des données dans les portails des commerçants et des écoles.</p>
-
-      <h2>6. Paiements et frais</h2>
-      <p>Les paiements sont traités par <strong>CinetPay</strong> pour le mobile money au Cameroun (<strong>MTN Mobile Money</strong> et <strong>Orange Money</strong>). Les paiements internationaux par carte et les versements transfrontaliers sont traités via d&apos;autres partenaires de paiement agréés et régulés dans leurs juridictions respectives ; ces partenaires sont listés dans notre Politique de confidentialité et peuvent changer à mesure que le service se développe. Les frais propres à Ékié sont divulgués lors du paiement et sur notre page de tarification.</p>
-      <p>Les remboursements dépendent de la politique de remboursement du commerçant ou du prestataire. Pour les litiges, voir §9.</p>
-
-      <h2>7. Utilisation acceptable</h2>
-      <p>Vous ne pouvez pas :</p>
+      <h2>8. Vos obligations</h2>
+      <p>Vous vous engagez à ne pas&nbsp;:</p>
       <ul>
-        <li>Utiliser Ékié pour toute activité illégale, y compris le blanchiment d&apos;argent ou le financement du terrorisme</li>
-        <li>Publier du contenu faux, trompeur ou nuisible</li>
-        <li>Vous faire passer pour une personne ou une organisation</li>
-        <li>Créer plusieurs comptes pour contourner les restrictions</li>
-        <li>Tenter de sonder, scanner ou violer nos systèmes</li>
-        <li>Utiliser des moyens automatisés (bots, scrapers) pour accéder au service sans autorisation écrite</li>
-        <li>Harceler, menacer ou exploiter d&apos;autres utilisateurs</li>
+        <li>fournir de fausses informations à quelque moment que ce soit&nbsp;;</li>
+        <li>utiliser Ékié pour blanchir de l&apos;argent, financer le terrorisme ou contourner des sanctions&nbsp;;</li>
+        <li>utiliser Ékié à toute fin illégale selon le droit camerounais ou le droit de votre pays de résidence&nbsp;;</li>
+        <li>revendre ou redistribuer nos services sans notre accord écrit&nbsp;;</li>
+        <li>tenter de porter atteinte à la sécurité, la disponibilité ou l&apos;intégrité de la plateforme (notamment par scraping, rétro-ingénierie ou injection de code malveillant)&nbsp;;</li>
+        <li>initier un chargeback pour une transaction que vous avez autorisée et qui a été honorée — nous considérons ce comportement comme frauduleux et pouvons suspendre le compte et engager un recouvrement.</li>
       </ul>
 
-      <h2>8. Suspension et résiliation</h2>
-      <p>Nous pouvons suspendre ou fermer les comptes qui :</p>
+      <h2>9. Conditions spécifiques aux vendeurs</h2>
+      <p>Si vous êtes enregistré·e en tant que vendeur, les conditions supplémentaires suivantes s&apos;appliquent&nbsp;:</p>
       <ul>
-        <li>Violent ces Conditions</li>
-        <li>Sont soupçonnés de fraude, d&apos;abus ou de blanchiment d&apos;argent</li>
-        <li>Posent un risque pour les autres utilisateurs ou pour la plateforme</li>
-        <li>Sont restés inactifs pendant de longues périodes (nous vous informerons au préalable dans la mesure du possible)</li>
+        <li>Vous devez compléter le KYC vendeur (immatriculation, pièce d&apos;identité, compte bancaire ou MoMo pour les versements) avant la mise en service.</li>
+        <li>Les commandes marketplace ont un <strong>délai de retrait de 48 heures</strong>. Nous envoyons un rappel à mi-parcours (24 heures). Si le·la bénéficiaire n&apos;a pas retiré la commande sous 48 heures, celle-ci est annulée et l&apos;acheteur·se remboursé·e, et votre versement pour cette commande n&apos;a pas lieu.</li>
+        <li>Vous devez marquer le retrait via le scan dans l&apos;application vendeur ou la confirmation in-app. Le scan fait foi du retrait.</li>
+        <li>Vous acceptez la grille tarifaire en vigueur au moment de chaque commande. Nous donnons un préavis d&apos;au moins 15 jours pour toute modification de la grille tarifaire.</li>
       </ul>
-      <p>Vous pouvez fermer votre compte à tout moment ; consultez notre Politique de confidentialité pour la durée de conservation des données après fermeture.</p>
 
-      <h2>9. Résolution des litiges</h2>
-      <p>Si vous avez un litige :</p>
-      <ol className="list-decimal pl-6 space-y-1.5 my-3 text-[15px] leading-relaxed">
-        <li>Contactez d&apos;abord le commerçant ou le prestataire directement via l&apos;application.</li>
-        <li>Si non résolu, contactez Ékié à <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a> ; nous essaierons de médier dans un délai de 15 jours ouvrables.</li>
-        <li>Si toujours non résolu, les litiges sont soumis aux tribunaux de Yaoundé, Cameroun.</li>
-      </ol>
+      <h2>10. Propriété intellectuelle</h2>
+      <p>L&apos;ensemble des contenus de la plateforme (marque, logo, textes, graphismes, logiciels, design) appartient à EKIE LTD ou à ses concédants. Vous ne pouvez ni copier, ni modifier, ni redistribuer, ni créer d&apos;œuvres dérivées sans notre autorisation écrite. Vous conservez la propriété de tout contenu que vous publiez sur la plateforme (fiches produit, photos de profil, etc.), mais vous nous accordez une licence mondiale, gratuite et non exclusive d&apos;utilisation de ce contenu aux fins d&apos;exploitation du service.</p>
 
-      <h2>10. Limitation de responsabilité</h2>
-      <p>Ékié fournit la plateforme « telle quelle ». Dans toute la mesure permise par la loi, Ékié n&apos;est responsable que des dommages <strong>directement causés par la négligence ou la faute intentionnelle d&apos;Ékié</strong>.</p>
-      <p><strong>Nous ne sommes pas responsables de :</strong></p>
+      <h2>11. Limitation de responsabilité</h2>
+      <p>Dans les limites autorisées par le droit camerounais, notre responsabilité totale envers vous au titre des présentes Conditions (contractuelle, délictuelle, légale ou autre) est plafonnée au montant total des frais que vous nous avez versés au cours des douze (12) mois précédant l&apos;événement à l&apos;origine de la réclamation.</p>
+      <p>Nous ne sommes pas responsables des dommages indirects, accessoires ou consécutifs, de la perte de profit, de la perte de données ou de la perte d&apos;opportunité, même si nous avions connaissance de leur possibilité. Aucune disposition des présentes Conditions ne limite notre responsabilité en cas de fraude, de faute intentionnelle, ou pour toute responsabilité qui ne peut être exclue selon le droit camerounais.</p>
+      <p>Les prestataires partenaires (écoles, hôpitaux, vendeurs marketplace, prestataires de services professionnels) sont des tiers indépendants. Nous ne sommes pas responsables de la qualité, du délai ou de la licéité du service qu&apos;ils vous fournissent&nbsp;; nous sommes responsables de l&apos;exploitation de la couche de paiement et de coordination.</p>
+
+      <h2>12. Indemnisation</h2>
+      <p>Vous vous engagez à indemniser et à tenir EKIE LTD, ses dirigeants, employés et partenaires indemnes de toute réclamation, perte ou dépense (y compris les frais juridiques raisonnables) résultant de votre violation des présentes Conditions, de votre usage abusif de la plateforme ou de la violation des droits d&apos;un tiers.</p>
+
+      <h2>13. Suspension et clôture</h2>
+      <p>Nous pouvons suspendre ou clôturer votre compte, avec ou sans préavis, si&nbsp;:</p>
       <ul>
-        <li>Fraude, non-livraison, inconduite ou problèmes de qualité imputables aux commerçants, prestataires de services, écoles ou autres utilisateurs</li>
-        <li>Défaillance, dysfonctionnement ou retard des réseaux mobiles, des passerelles SMS, de la connectivité Internet ou des processeurs de paiement tiers (y compris CinetPay et tout autre partenaire de paiement agréé utilisé par le service)</li>
-        <li>Pertes résultant du partage de votre PIN, biométrie, téléphone, appareil ou identifiants de connexion avec toute personne</li>
-        <li>Événements de force majeure (catastrophes naturelles, grèves, pandémies, action gouvernementale, guerre)</li>
-        <li>Changements réglementaires hors du contrôle d&apos;Ékié</li>
-        <li>Fluctuations monétaires, mouvements de taux de change ou inflation</li>
-        <li>Dommages indirects, accessoires, consécutifs ou punitifs ; perte de profits, de données, de clientèle ou d&apos;opportunité</li>
+        <li>vous enfreignez les présentes Conditions&nbsp;;</li>
+        <li>la loi, un régulateur ou un tribunal nous y oblige&nbsp;;</li>
+        <li>nous avons des motifs raisonnables de croire que votre compte est utilisé à des fins de fraude, de blanchiment ou d&apos;autres activités illégales&nbsp;;</li>
+        <li>votre KYC ou tout autre document requis est incomplet ou incohérent.</li>
       </ul>
-      <p>Lorsque nous sommes responsables, notre responsabilité totale pour toute réclamation est limitée au <strong>plus élevé</strong> de : (a) les frais que vous avez payés à Ékié dans les 12 mois précédant l&apos;incident, ou (b) <strong>500 000 F CFA (environ 850 $US)</strong>.</p>
-      <p><strong>Processus de réclamation.</strong> Les réclamations doivent être faites par écrit à <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a> dans les <strong>30 jours</strong> suivant l&apos;incident, avec des détails spécifiques, des preuves à l&apos;appui et le montant réclamé. Vous assumez la charge de prouver la perte et qu&apos;elle a été directement causée par Ékié. Les réclamations ne répondant pas à ces exigences ne seront pas prises en compte.</p>
-      <p><strong>Pas d&apos;actions collectives.</strong> Chaque réclamation doit être intentée individuellement. Aucune réclamation agrégée ou collective n&apos;est autorisée.</p>
-      <p><strong>Réclamations de mauvaise foi.</strong> Ékié se réserve le droit de suspendre ou de fermer les comptes des utilisateurs qui déposent à plusieurs reprises des réclamations non fondées ou agissent de mauvaise foi.</p>
+      <p>Vous pouvez clôturer votre compte à tout moment en écrivant à <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a>. Les transactions en cours et les versements en attente seront réglés conformément aux présentes Conditions avant la clôture du compte.</p>
 
-      <h2>11. Droit applicable</h2>
-      <p>Ces Conditions sont régies par les lois de la République du Cameroun. Les litiges sont soumis aux tribunaux de Yaoundé, Cameroun.</p>
+      <h2>14. Droit applicable et règlement des différends</h2>
+      <p>Les présentes Conditions sont régies par le droit de la <strong>République du Cameroun</strong> et par les instruments <strong>OHADA</strong> applicables. Tout différend né des présentes ou en lien avec celles-ci sera soumis en premier lieu à une médiation de bonne foi. En cas d&apos;échec de la médiation dans un délai de 30 jours, le différend sera porté devant les <strong>tribunaux compétents de Douala</strong>.</p>
+      <p>Aucune disposition de cette clause ne limite les droits impératifs que vous détenez en matière de protection des consommateurs selon le droit de votre pays de résidence.</p>
 
-      <h2>12. Modifications de ces Conditions</h2>
-      <p>Nous pouvons mettre à jour ces Conditions. Les modifications importantes seront communiquées dans l&apos;application et par e-mail au moins 30 jours avant leur entrée en vigueur, dans la mesure du possible. Votre utilisation continue d&apos;Ékié après la date d&apos;entrée en vigueur constitue une acceptation.</p>
+      <h2>15. Modification des Conditions</h2>
+      <p>Nous pouvons mettre à jour ces Conditions. La date «&nbsp;dernière mise à jour&nbsp;» en tête indique la version en vigueur. Les modifications substantielles prennent effet 15 jours après notification.</p>
 
-      <h2>13. Contact</h2>
-      <p>Questions générales : <a href="mailto:hello@myekie.com" className="text-green font-medium">hello@myekie.com</a>. Avis légaux et formels : <a href="mailto:admin@myekie.com" className="text-green font-medium">admin@myekie.com</a>.</p>
+      <h2>16. Contact</h2>
+      <ul>
+        <li><strong>Général</strong>&nbsp;: <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a></li>
+        <li><strong>Juridique / protection des données</strong>&nbsp;: <a href="mailto:legal@myekie.com" className="text-green font-medium">legal@myekie.com</a></li>
+        <li><strong>Sécurité / signalement d&apos;incident</strong>&nbsp;: <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a></li>
+      </ul>
     </>
   );
 
@@ -210,8 +234,8 @@ export default function TermsPage() {
           <div className="prose-content text-ink/85 leading-relaxed space-y-4
             [&_h2]:font-display [&_h2]:text-xl [&_h2]:text-green [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3
             [&_p]:text-[15px] [&_p]:leading-relaxed
-            [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1.5 [&_ul]:my-3
-            [&_li]:text-[15px] [&_li]:leading-relaxed
+            [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1.5 [&_ul]:text-[15px]
+            [&_li]:leading-relaxed
             [&_strong]:font-semibold [&_strong]:text-ink">
             {lang === 'fr' ? fr : en}
           </div>

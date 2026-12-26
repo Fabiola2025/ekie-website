@@ -52,6 +52,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="/privacy" className="hover:text-gold transition-colors">{t.footer.legalLinks.privacy}</Link></li>
               <li><Link href="/terms" className="hover:text-gold transition-colors">{t.footer.legalLinks.terms}</Link></li>
+              <li><Link href="/refund-policy" className="hover:text-gold transition-colors">{t.footer.legalLinks.refund}</Link></li>
               <li><Link href="/cookies" className="hover:text-gold transition-colors">{t.footer.legalLinks.cookies}</Link></li>
               <li><Link href="/security" className="hover:text-gold transition-colors">{t.footer.legalLinks.security}</Link></li>
               <li><Link href="/data-deletion" className="hover:text-gold transition-colors">{t.footer.legalLinks.dataDeletion}</Link></li>

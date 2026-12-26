@@ -264,6 +264,7 @@ export const translations = {
       legalLinks: {
         privacy: 'Privacy Policy',
         terms: 'Terms of Service',
+        refund: 'Refund Policy',
         cookies: 'Cookie Policy',
         security: 'Security',
         dataDeletion: 'Delete your account',
@@ -391,8 +392,9 @@ export const translations = {
       ctaButton: 'Download Ékié',
     },
     legal: {
-      privacy: { title: 'Privacy Policy', lastUpdated: 'Last updated: November 2026' },
-      terms: { title: 'Terms of Service', lastUpdated: 'Last updated: November 2026' },
+      privacy: { title: 'Privacy Policy', lastUpdated: 'Last updated: 26 December 2026' },
+      terms: { title: 'Terms of Service', lastUpdated: 'Last updated: 26 December 2026' },
+      refund: { title: 'Refund Policy', lastUpdated: 'Last updated: 26 December 2026' },
       cookies: { title: 'Cookie Policy', lastUpdated: 'Last updated: November 2026' },
       security: { title: 'Security', lastUpdated: 'Last updated: November 2026' },
     },
@@ -659,6 +661,7 @@ export const translations = {
       legalLinks: {
         privacy: 'Politique de confidentialité',
         terms: 'Conditions d\'utilisation',
+        refund: 'Politique de remboursement',
         cookies: 'Politique de cookies',
         security: 'Sécurité',
         dataDeletion: 'Supprimer votre compte',
@@ -786,8 +789,9 @@ export const translations = {
       ctaButton: 'Télécharger Ékié',
     },
     legal: {
-      privacy: { title: 'Politique de confidentialité', lastUpdated: 'Dernière mise à jour : novembre 2026' },
-      terms: { title: 'Conditions d\'utilisation', lastUpdated: 'Dernière mise à jour : novembre 2026' },
+      privacy: { title: 'Politique de confidentialité', lastUpdated: 'Dernière mise à jour : 26 décembre 2026' },
+      terms: { title: 'Conditions d\'utilisation', lastUpdated: 'Dernière mise à jour : 26 décembre 2026' },
+      refund: { title: 'Politique de remboursement', lastUpdated: 'Dernière mise à jour : 26 décembre 2026' },
       cookies: { title: 'Politique de cookies', lastUpdated: 'Dernière mise à jour : novembre 2026' },
       security: { title: 'Sécurité', lastUpdated: 'Dernière mise à jour : novembre 2026' },
     },
