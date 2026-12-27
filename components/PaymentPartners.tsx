@@ -1,40 +1,37 @@
 'use client';
 // components/PaymentPartners.tsx — Trust strip for the payment processing
-// partners Ékié uses. Users seeing these names on the pay page and in the
-// footer helps the first-time payer trust the checkout: these are the
-// licensed rails their money actually flows through.
+// partners Ékié uses. Users seeing these names on the pay page, the vendor
+// store pages, and in the footer helps the first-time payer trust the
+// checkout: these are the licensed rails their money actually flows through.
 //
-// Right now these are text labels styled as small badges — once we have
-// the official SVG/PNG logos from each partner's brand page, swap the
-// <span> inside each Badge for <img src="/partners/<slug>.svg" alt="..."/>.
-// Partner brand pages to pull from:
-//   Flutterwave → https://flutterwave.com/press
-//   CinetPay    → https://cinetpay.com (footer → Press kit)
-//   Visa/MC     → their respective brand asset libraries
-//   Orange/MTN  → their operator brand pages
+// Logos live in /public/partners/<slug>.png. For partners whose brand
+// assets we don't yet have (Visa/Mastercard — their usage terms are
+// stricter), we fall back to a tinted text badge so the strip still shows
+// the full stack.
 
+import Image from 'next/image';
 import { ShieldCheck } from 'lucide-react';
 import { useLang } from '@/lib/LanguageProvider';
 
 type Partner = {
   name: string;
-  // Brand colour — used for the subtle tint on the badge.
   color: string;
+  // If set, the <img src> for this partner. If absent, we render a text badge.
+  logo?: string;
 };
 
 const PARTNERS: Partner[] = [
   { name: 'Visa',         color: '#1A1F71' },
   { name: 'Mastercard',   color: '#EB001B' },
-  { name: 'Flutterwave',  color: '#F5A623' },
-  { name: 'Orange Money', color: '#FF7900' },
-  { name: 'MTN MoMo',     color: '#FFCC00' },
-  { name: 'CinetPay',     color: '#0F5E96' },
+  { name: 'Flutterwave',  color: '#F5A623', logo: '/partners/flutterwave.png' },
+  { name: 'Orange Money', color: '#FF7900', logo: '/partners/orange.png' },
+  { name: 'MTN MoMo',     color: '#FFCC00', logo: '/partners/mtn.png' },
+  { name: 'CinetPay',     color: '#0F5E96', logo: '/partners/cinetpay.png' },
 ];
 
-function Badge({ partner }: { partner: Partner }) {
-  // Subtle tinted background — 12% opacity of the brand colour — with
-  // the brand colour as the text, so each badge reads as the partner
-  // without needing their actual logo file.
+function TextBadge({ partner }: { partner: Partner }) {
+  // Subtle tinted background — 10% opacity of the brand colour — with
+  // the brand colour as the text. Fallback when we don't have the logo.
   return (
     <span
       className="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide"
@@ -49,10 +46,37 @@ function Badge({ partner }: { partner: Partner }) {
   );
 }
 
+function LogoBadge({ partner }: { partner: Partner }) {
+  // White pill with a 28px-tall logo — matches card height on both the
+  // light trust strip and the dark footer strip, so one component works
+  // in both places.
+  return (
+    <span
+      className="inline-flex items-center justify-center bg-white rounded-lg px-2.5 py-1.5 border border-ink/10"
+      style={{ minWidth: 60, height: 32 }}
+      title={partner.name}
+    >
+      <Image
+        src={partner.logo!}
+        alt={partner.name}
+        width={60}
+        height={20}
+        className="object-contain"
+        style={{ maxHeight: 20, width: 'auto' }}
+        unoptimized // Small PNGs — skip Next/Image optimizer round-trip
+      />
+    </span>
+  );
+}
+
+function PartnerBadge({ partner }: { partner: Partner }) {
+  return partner.logo ? <LogoBadge partner={partner} /> : <TextBadge partner={partner} />;
+}
+
 /**
- * Full trust strip for prominent placement (the pay page, a checkout
- * screen). Shows the shield + the full label + all partner badges on
- * one row (wrapping on narrow screens).
+ * Full trust strip for prominent placement (the pay page, a vendor
+ * checkout screen). Shows the shield + the full label + all partner
+ * badges on one row (wrapping on narrow screens).
  */
 export function PaymentPartnersStrip() {
   const { lang } = useLang();
@@ -68,8 +92,8 @@ export function PaymentPartnersStrip() {
           {label}
         </span>
       </div>
-      <div className="flex flex-wrap gap-1.5">
-        {PARTNERS.map(p => <Badge key={p.name} partner={p} />)}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {PARTNERS.map(p => <PartnerBadge key={p.name} partner={p} />)}
       </div>
     </div>
   );
@@ -78,8 +102,7 @@ export function PaymentPartnersStrip() {
 /**
  * Compact dark-mode version for the site footer — same brands but
  * without the shield + label, so it reads as a quiet strip rather
- * than a trust callout. The brand colours stay vivid against the
- * dark footer background.
+ * than a trust callout.
  */
 export function PaymentPartnersFooterStrip() {
   const { lang } = useLang();
@@ -92,8 +115,8 @@ export function PaymentPartnersFooterStrip() {
       <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 shrink-0">
         {label}
       </span>
-      <div className="flex flex-wrap gap-1.5">
-        {PARTNERS.map(p => <Badge key={p.name} partner={p} />)}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {PARTNERS.map(p => <PartnerBadge key={p.name} partner={p} />)}
       </div>
     </div>
   );

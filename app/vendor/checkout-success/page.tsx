@@ -19,6 +19,7 @@ import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Smartphone } from 'lucide-react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { PaymentPartnersStrip } from '@/components/PaymentPartners';
 import { useLang } from '@/lib/LanguageProvider';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/ekie';
@@ -126,6 +127,12 @@ function CheckoutSuccessInner() {
             <Link href="/" className="text-sm text-green hover:text-gold underline">
               {t.browseMore}
             </Link>
+          </div>
+
+          {/* Trust strip — reassure the buyer their money went through the
+              same licensed rails they saw at checkout. */}
+          <div className="mt-8">
+            <PaymentPartnersStrip />
           </div>
         </div>
       </section>

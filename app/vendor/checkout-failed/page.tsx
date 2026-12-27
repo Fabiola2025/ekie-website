@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { XCircle, ArrowLeft } from 'lucide-react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { PaymentPartnersStrip } from '@/components/PaymentPartners';
 import { useLang } from '@/lib/LanguageProvider';
 
 const COPY = {
@@ -96,6 +97,12 @@ function CheckoutFailedInner() {
                 {t.helpEmail}
               </a>
             </p>
+          </div>
+
+          {/* Trust strip — on the failed page too, so the buyer sees the
+              reassurance of real licensed partners before they retry. */}
+          <div className="mt-8 max-w-2xl mx-auto">
+            <PaymentPartnersStrip />
           </div>
         </div>
       </section>

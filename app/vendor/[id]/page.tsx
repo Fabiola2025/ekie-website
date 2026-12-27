@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { PaymentPartnersStrip } from '@/components/PaymentPartners';
 import { useLang } from '@/lib/LanguageProvider';
 
 interface Vendor {
@@ -561,6 +562,13 @@ export default function VendorStorePage() {
             </a>
           </div>
           <p className="text-white/50 text-xs mt-6">{t.secured}</p>
+
+          {/* Trust strip right above the footer — any buyer who scrolls to
+              here is weighing whether to trust the checkout, so the licensed-
+              partner callout is most useful at this spot. */}
+          <div className="mt-8 max-w-2xl mx-auto">
+            <PaymentPartnersStrip />
+          </div>
         </div>
       </section>
 
