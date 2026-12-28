@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useLang } from '@/lib/LanguageProvider';
-import { Mail, MessageSquare, Briefcase, GraduationCap } from 'lucide-react';
+import { Mail, MessageSquare, Briefcase, GraduationCap, Heart } from 'lucide-react';
 
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hello@myekie.com';
 
@@ -300,6 +300,126 @@ export function SchoolForm() {
       </button>
 
       {done && <p className="text-green text-sm mt-4 font-medium">{t.school.success}</p>}
+    </div>
+  );
+}
+
+// ============ HOSPITAL FORM ============
+// Mirrors SchoolForm. Hospitals and clinics (public, confessional, private)
+// that want Ékié patients/families to settle consultation fees, lab tests
+// and admission costs through the platform fill this on the public site,
+// then we follow up by email to collect the KYB documents and set up
+// the Flutterwave sub-account that routes each payment direct-to-hospital.
+export function HospitalForm() {
+  const { t } = useLang();
+  const [form, setForm] = useState({
+    hospitalName: '', contactName: '', role: '', location: '',
+    email: '', phone: '', hospitalType: '', services: '', description: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const onSubmit = async () => {
+    if (!form.hospitalName || !form.contactName || !form.email || !form.phone) {
+      alert(t.hospital.required);
+      return;
+    }
+    setSubmitting(true);
+    await submitToFormsubmit({
+      subject: `New Ékié Hospital Application: ${form.hospitalName}`,
+      ...form,
+      _autoresponse:
+        "Thank you for your interest in bringing Ékié to your facility. We've received your application and will be in touch soon.\n\nWith care,\nThe Ékié Team\nYour world, cared for.\nhttps://myekie.com",
+    });
+    setSubmitting(false);
+    setDone(true);
+    setForm({
+      hospitalName: '', contactName: '', role: '', location: '',
+      email: '', phone: '', hospitalType: '', services: '', description: '',
+    });
+    setTimeout(() => setDone(false), 8000);
+  };
+
+  return (
+    <div className="bg-white rounded-3xl shadow-soft border border-border p-8 lg:p-10">
+      <div className="flex items-center gap-3 mb-2">
+        <Heart className="text-green w-6 h-6" />
+        <h3 className="font-display text-2xl text-green font-bold">{t.hospital.heading}</h3>
+      </div>
+      <p className="text-muted text-sm mb-6">{t.hospital.sub}</p>
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        <input
+          className="input-base"
+          placeholder={t.hospital.hospitalNamePlaceholder || t.hospital.hospitalName}
+          value={form.hospitalName}
+          onChange={e => setForm({ ...form, hospitalName: e.target.value })}
+        />
+        <input
+          className="input-base"
+          placeholder={t.hospital.contactName}
+          value={form.contactName}
+          onChange={e => setForm({ ...form, contactName: e.target.value })}
+        />
+        <input
+          className="input-base"
+          placeholder={t.hospital.role}
+          value={form.role}
+          onChange={e => setForm({ ...form, role: e.target.value })}
+        />
+        <input
+          className="input-base"
+          placeholder={t.hospital.locationPlaceholder || t.hospital.location}
+          value={form.location}
+          onChange={e => setForm({ ...form, location: e.target.value })}
+        />
+        <input
+          className="input-base"
+          type="email"
+          placeholder={t.hospital.email}
+          value={form.email}
+          onChange={e => setForm({ ...form, email: e.target.value })}
+        />
+        <input
+          className="input-base"
+          placeholder={t.hospital.phonePlaceholder || t.hospital.phone}
+          value={form.phone}
+          onChange={e => setForm({ ...form, phone: e.target.value })}
+        />
+        <select
+          className="input-base"
+          value={form.hospitalType}
+          onChange={e => setForm({ ...form, hospitalType: e.target.value })}
+        >
+          {t.hospital.typeOptions.map((o: string, i: number) => (
+            <option key={i} value={i === 0 ? '' : o}>{o}</option>
+          ))}
+        </select>
+        <input
+          className="input-base"
+          placeholder={t.hospital.servicesPlaceholder || t.hospital.services}
+          value={form.services}
+          onChange={e => setForm({ ...form, services: e.target.value })}
+        />
+      </div>
+
+      <textarea
+        className="input-base mt-4"
+        rows={4}
+        placeholder={t.hospital.description}
+        value={form.description}
+        onChange={e => setForm({ ...form, description: e.target.value })}
+      />
+
+      <button
+        onClick={onSubmit}
+        disabled={submitting}
+        className="mt-5 w-full sm:w-auto bg-green text-white rounded-full px-8 py-3.5 text-sm font-bold hover:bg-green-2 transition-colors disabled:opacity-60"
+      >
+        {submitting ? '...' : t.hospital.submit}
+      </button>
+
+      {done && <p className="text-green text-sm mt-4 font-medium">{t.hospital.success}</p>}
     </div>
   );
 }

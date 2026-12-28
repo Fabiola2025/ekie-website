@@ -2,7 +2,7 @@
 import { Shield, Users, Zap, Smartphone, Heart, ArrowRight, Play, Bell, Home, CreditCard, User } from 'lucide-react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import { WaitlistForm, VendorForm, ContactForm, SchoolForm } from '@/components/Forms';
+import { WaitlistForm, VendorForm, ContactForm, SchoolForm, HospitalForm } from '@/components/Forms';
 import { useLang } from '@/lib/LanguageProvider';
 import Link from 'next/link';
 
@@ -396,6 +396,13 @@ export default function HomePage() {
       <section id="schools" className="py-24 bg-cream border-y border-border">
         <div className="max-w-4xl mx-auto px-6 lg:px-10">
           <SchoolForm />
+        </div>
+      </section>
+
+      {/* HOSPITALS & CLINICS */}
+      <section id="hospitals" className="py-24 bg-mint/40 border-y border-border">
+        <div className="max-w-4xl mx-auto px-6 lg:px-10">
+          <HospitalForm />
         </div>
       </section>
 
