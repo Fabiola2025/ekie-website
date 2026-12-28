@@ -192,6 +192,11 @@ export function ContactForm() {
 // ============ SCHOOL FORM ============
 export function SchoolForm() {
   const { t } = useLang();
+  // Note: the full school KYC application lives on its own page at
+  // /apply-school — multi-step form with document upload. This card
+  // on the homepage is now a CTA pointing to it, while still letting
+  // schools who just want to send a message use the inline form below
+  // (which goes to admin@ via FormSubmit, same as before).
   const [form, setForm] = useState({
     schoolName: '', contactName: '', role: '', location: '',
     email: '', phone: '', students: '', schoolType: '', description: '',
@@ -206,10 +211,10 @@ export function SchoolForm() {
     }
     setSubmitting(true);
     await submitToFormsubmit({
-      subject: `New Ékié School Application: ${form.schoolName}`,
+      subject: `New Ékié School Enquiry: ${form.schoolName}`,
       ...form,
       _autoresponse:
-        "Thank you for your interest in bringing Ékié to your school. We've received your application and will be in touch soon.\n\nWith care,\nThe Ékié Team\nYour world, cared for.\nhttps://myekie.com",
+        "Thank you for your interest in bringing Ékié to your school. We've received your message.\n\nTo complete the official partner application and upload the required documents, please visit:\nhttps://myekie.com/apply-school\n\nWith care,\nThe Ékié Team\nYour world, cared for.\nhttps://myekie.com",
     });
     setSubmitting(false);
     setDone(true);
@@ -227,6 +232,24 @@ export function SchoolForm() {
         <h3 className="font-display text-2xl text-green font-bold">{t.school.heading}</h3>
       </div>
       <p className="text-muted text-sm mb-6">{t.school.sub}</p>
+
+      {/* Primary CTA — full KYC application with document upload. Schools
+          who want to officially partner should click this; the inline form
+          below stays as a quick-message path for general enquiries. */}
+      <a
+        href="/apply-school"
+        className="block bg-green text-white rounded-2xl p-5 mb-6 hover:bg-green-2 transition-colors group"
+      >
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="font-bold text-base mb-0.5">Ready to partner? Start the full application →</div>
+            <div className="text-white/80 text-sm">Multi-step form with document upload. Approved in 3 business days.</div>
+          </div>
+          <div className="text-2xl group-hover:translate-x-1 transition-transform">→</div>
+        </div>
+      </a>
+
+      <div className="text-xs text-muted mb-4 uppercase tracking-wide font-semibold">Or send us a quick message</div>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <input
