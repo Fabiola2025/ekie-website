@@ -58,7 +58,28 @@ export default function TermsPage() {
         <li>Refunds return to the original payment method within <strong>1–3 business days</strong> for CinetPay (local MoMo) and <strong>5–7 business days</strong> for Flutterwave (cards, diaspora MoMo).</li>
       </ul>
 
-      <h2>8. Your obligations</h2>
+      <h2>8. Pickup verification and your PIN</h2>
+      <p>When you place a marketplace order or a Skip the Queue order, we generate a unique pickup credential — a <strong>QR code</strong> (shown inside the Ékié app) and a <strong>6-digit PIN</strong> (sent to your phone by SMS). This credential is how the vendor confirms you have collected your order and releases our hold on the payment. Either form of the credential (QR or PIN) can be used to authorize a pickup.</p>
+      <p><strong>Your responsibilities:</strong></p>
+      <ul>
+        <li>Keep your pickup PIN and QR code private. Treat them like a bank card PIN — anyone who has them can collect your order.</li>
+        <li>Do not share your pickup credential by voice call, text, social media, or any public channel. If a trusted person is collecting on your behalf, show them the credential in person or send it through a direct, private channel, and consider that person fully authorized to collect for you.</li>
+        <li>If your phone, SIM, or Ékié account is lost, stolen, or otherwise compromised, tell us immediately at <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a> so we can invalidate any pickup credentials still open on your account.</li>
+      </ul>
+      <p><strong>What Ékié is not responsible for:</strong></p>
+      <ul>
+        <li><strong>Pickups authorized with your credential.</strong> When a QR code or PIN that was sent to you is used at the vendor&apos;s location, the pickup is treated as authorized by you. We do not refund orders collected this way, even if you later say the collector was not authorized.</li>
+        <li><strong>Lost, forwarded, or shared credentials.</strong> We are not responsible for pickups that happen because a credential was shared, forwarded, overheard, or seen by someone else — including by family members, colleagues, or anyone using your phone.</li>
+        <li><strong>SIM-swap or phone compromise.</strong> If a third party gains access to your SMS inbox through SIM-swap fraud or any other compromise outside Ékié&apos;s systems, resulting pickups are treated as authorized under these Terms unless and until you notify us at <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a>.</li>
+      </ul>
+      <p><strong>What Ékié is responsible for:</strong></p>
+      <ul>
+        <li><strong>Vendor-side verification failures.</strong> If a vendor claims to have handed goods over without scanning the QR code or entering the PIN, and we have no record of a valid verification on our systems, we will investigate and may refund you; the vendor will not be paid for that order.</li>
+        <li><strong>System errors.</strong> If an issue in our systems causes a credential to be accepted when it should not have been, we will refund you and absorb the loss.</li>
+      </ul>
+      <p><strong>Audit trail.</strong> Every pickup is logged with a timestamp, the verification method used (QR scan, PIN entry in the vendor app, or PIN entry in the vendor portal), the vendor account that confirmed it, and the technical metadata available to us at the time. If you dispute a pickup, email <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a> within <strong>24 hours</strong> of the alleged pickup. We will share the relevant audit record with you and investigate in good faith.</p>
+
+      <h2>9. Your obligations</h2>
       <p>You agree not to:</p>
       <ul>
         <li>give false or misleading information at any point;</li>
@@ -69,27 +90,28 @@ export default function TermsPage() {
         <li>initiate a chargeback for a transaction you authorized and that was delivered as described — we treat this as fraud and may suspend the account and pursue recovery.</li>
       </ul>
 
-      <h2>9. Vendor-specific terms</h2>
+      <h2>10. Vendor-specific terms</h2>
       <p>If you have been onboarded as a vendor, additional terms apply:</p>
       <ul>
         <li>You must complete vendor KYC (business registration, ID, bank or MoMo account for payouts) before going live.</li>
         <li>Marketplace orders have a <strong>48-hour pickup window</strong>. We send a reminder at the halfway mark (24 hours). If the beneficiary has not collected within 48 hours, the order is cancelled and the buyer refunded, and your payout for that order does not happen.</li>
-        <li>You must mark pickup via the vendor app&apos;s scan flow or the in-app confirmation. We treat the scan as proof of pickup.</li>
+        <li>You must mark pickup via the vendor app&apos;s QR scan, the vendor app&apos;s PIN entry, or the vendor web portal&apos;s PIN entry. We treat the verification record as proof of pickup, and the vendor confirming is treated as acknowledging that the correct goods were handed over to the holder of the credential.</li>
+        <li>You must not accept, record, or facilitate a pickup without a valid QR scan or PIN entry on our systems. Handing over goods without verification is at your own risk — you may not be paid for that order and will have no claim against Ékié for the loss.</li>
         <li>You accept the fee schedule in force at the time of each order. We give at least 15 days&apos; notice of changes to the fee schedule.</li>
       </ul>
 
-      <h2>10. Intellectual property</h2>
+      <h2>11. Intellectual property</h2>
       <p>All content on the platform (brand, logo, text, graphics, software, design) belongs to EKIE LTD or its licensors. You may not copy, modify, redistribute, or create derivative works from it without our written permission. You keep ownership of any content you post to the platform (product listings, profile photos, etc.), but you grant us a worldwide, royalty-free licence to use that content to operate the service.</p>
 
-      <h2>11. Limitation of liability</h2>
+      <h2>12. Limitation of liability</h2>
       <p>Within the limits of Cameroonian law, our total liability to you under these Terms (whether in contract, tort, statute, or otherwise) is capped at the total amount of fees you have paid to Ékié in the twelve (12) months before the event giving rise to the claim.</p>
       <p>We are not liable for indirect, incidental, or consequential losses, loss of profit, loss of data, or loss of opportunity, even if we were aware such losses were possible. Nothing in these Terms limits our liability for fraud, wilful misconduct, or any liability that cannot be excluded under Cameroonian law.</p>
       <p>Partner service providers (schools, hospitals, marketplace vendors, professional service providers) are independent third parties. We are not responsible for the quality, timing, or lawfulness of the service they deliver to you; we are responsible for operating the payment and coordination layer.</p>
 
-      <h2>12. Indemnification</h2>
+      <h2>13. Indemnification</h2>
       <p>You agree to indemnify and hold EKIE LTD and its officers, employees, and partners harmless from any claim, loss, or expense (including reasonable legal fees) arising from your breach of these Terms, your misuse of the platform, or your infringement of a third party&apos;s rights.</p>
 
-      <h2>13. Suspension and termination</h2>
+      <h2>14. Suspension and termination</h2>
       <p>We may suspend or close your account, with or without notice, if:</p>
       <ul>
         <li>you breach these Terms;</li>
@@ -99,14 +121,14 @@ export default function TermsPage() {
       </ul>
       <p>You may close your account at any time by writing to <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a>. Pending transactions and outstanding payouts will be settled in accordance with these Terms before the account is closed.</p>
 
-      <h2>14. Governing law and dispute resolution</h2>
+      <h2>15. Governing law and dispute resolution</h2>
       <p>These Terms are governed by the laws of the <strong>Republic of Cameroon</strong> and the applicable <strong>OHADA</strong> instruments. Any dispute arising out of or in connection with these Terms will first be referred to good-faith mediation. If mediation fails within 30 days, the dispute will be submitted to the competent <strong>Courts of Douala</strong>.</p>
       <p>Nothing in this clause limits any mandatory consumer protection right you have under the law of your country of residence.</p>
 
-      <h2>15. Changes to these Terms</h2>
+      <h2>16. Changes to these Terms</h2>
       <p>We may update these Terms. The &ldquo;last updated&rdquo; date at the top shows the version in force. Material changes take effect 15 days after we notify you.</p>
 
-      <h2>16. Contact</h2>
+      <h2>17. Contact</h2>
       <ul>
         <li><strong>General</strong>: <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a></li>
         <li><strong>Legal / data protection</strong>: <a href="mailto:legal@myekie.com" className="text-green font-medium">legal@myekie.com</a></li>
@@ -167,7 +189,28 @@ export default function TermsPage() {
         <li>Les remboursements reviennent sur le moyen de paiement d&apos;origine sous <strong>1 à 3 jours ouvrés</strong> pour CinetPay (MoMo local) et <strong>5 à 7 jours ouvrés</strong> pour Flutterwave (cartes, MoMo diaspora).</li>
       </ul>
 
-      <h2>8. Vos obligations</h2>
+      <h2>8. Vérification du retrait et votre code PIN</h2>
+      <p>Lorsque vous passez une commande marketplace ou une commande Skip the Queue, nous générons un identifiant de retrait unique — un <strong>QR code</strong> (affiché dans l&apos;application Ékié) et un <strong>code PIN à 6 chiffres</strong> (envoyé par SMS sur votre téléphone). Cet identifiant permet au vendeur de confirmer que vous avez récupéré votre commande et de libérer notre blocage du paiement. L&apos;une ou l&apos;autre forme de l&apos;identifiant (QR ou PIN) peut servir à autoriser un retrait.</p>
+      <p><strong>Vos responsabilités&nbsp;:</strong></p>
+      <ul>
+        <li>Gardez votre PIN de retrait et votre QR code strictement confidentiels. Traitez-les comme le code d&apos;une carte bancaire — quiconque les détient peut récupérer votre commande.</li>
+        <li>Ne partagez pas votre identifiant de retrait par appel, SMS, réseaux sociaux ou tout canal public. Si une personne de confiance récupère la commande pour vous, montrez-lui l&apos;identifiant en personne ou envoyez-le par un canal privé direct, et considérez-la comme pleinement autorisée à récupérer la commande en votre nom.</li>
+        <li>Si votre téléphone, votre carte SIM ou votre compte Ékié est perdu, volé ou compromis de quelque manière que ce soit, signalez-le-nous immédiatement à <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a> afin que nous puissions invalider les identifiants de retrait encore actifs sur votre compte.</li>
+      </ul>
+      <p><strong>Ce dont Ékié n&apos;est pas responsable&nbsp;:</strong></p>
+      <ul>
+        <li><strong>Retraits autorisés avec votre identifiant.</strong> Lorsqu&apos;un QR code ou PIN qui vous a été envoyé est utilisé chez le vendeur, le retrait est considéré comme autorisé par vous. Nous ne remboursons pas les commandes récupérées de cette façon, même si vous déclarez ensuite que la personne qui les a récupérées n&apos;était pas autorisée.</li>
+        <li><strong>Identifiants perdus, transférés ou partagés.</strong> Nous ne sommes pas responsables des retraits qui ont lieu parce qu&apos;un identifiant a été partagé, transféré, entendu ou vu par quelqu&apos;un d&apos;autre — y compris par des membres de la famille, des collègues ou toute personne utilisant votre téléphone.</li>
+        <li><strong>Fraude SIM-swap ou compromission du téléphone.</strong> Si un tiers accède à votre boîte SMS par SIM-swap ou toute autre compromission hors des systèmes d&apos;Ékié, les retraits qui en résultent sont considérés comme autorisés au titre des présentes Conditions, tant que vous ne nous avez pas notifiés à <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a>.</li>
+      </ul>
+      <p><strong>Ce dont Ékié est responsable&nbsp;:</strong></p>
+      <ul>
+        <li><strong>Défauts de vérification côté vendeur.</strong> Si un vendeur prétend avoir remis des biens sans avoir scanné le QR code ni saisi le PIN, et que nous n&apos;avons aucune trace d&apos;une vérification valide dans nos systèmes, nous enquêterons et pourrons vous rembourser&nbsp;; le vendeur ne sera pas payé pour cette commande.</li>
+        <li><strong>Erreurs système.</strong> Si une anomalie de nos systèmes entraîne l&apos;acceptation d&apos;un identifiant qui n&apos;aurait pas dû être accepté, nous vous remboursons et assumons la perte.</li>
+      </ul>
+      <p><strong>Piste d&apos;audit.</strong> Chaque retrait est enregistré avec un horodatage, la méthode de vérification utilisée (scan QR, saisie du PIN dans l&apos;application vendeur, ou saisie du PIN dans le portail vendeur), le compte vendeur qui a confirmé, et les métadonnées techniques dont nous disposons à ce moment. Si vous contestez un retrait, envoyez un e-mail à <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a> dans un délai de <strong>24 heures</strong> après le retrait présumé. Nous partagerons l&apos;enregistrement d&apos;audit concerné et enquêterons de bonne foi.</p>
+
+      <h2>9. Vos obligations</h2>
       <p>Vous vous engagez à ne pas&nbsp;:</p>
       <ul>
         <li>fournir de fausses informations à quelque moment que ce soit&nbsp;;</li>
@@ -178,27 +221,28 @@ export default function TermsPage() {
         <li>initier un chargeback pour une transaction que vous avez autorisée et qui a été honorée — nous considérons ce comportement comme frauduleux et pouvons suspendre le compte et engager un recouvrement.</li>
       </ul>
 
-      <h2>9. Conditions spécifiques aux vendeurs</h2>
+      <h2>10. Conditions spécifiques aux vendeurs</h2>
       <p>Si vous êtes enregistré·e en tant que vendeur, les conditions supplémentaires suivantes s&apos;appliquent&nbsp;:</p>
       <ul>
         <li>Vous devez compléter le KYC vendeur (immatriculation, pièce d&apos;identité, compte bancaire ou MoMo pour les versements) avant la mise en service.</li>
         <li>Les commandes marketplace ont un <strong>délai de retrait de 48 heures</strong>. Nous envoyons un rappel à mi-parcours (24 heures). Si le·la bénéficiaire n&apos;a pas retiré la commande sous 48 heures, celle-ci est annulée et l&apos;acheteur·se remboursé·e, et votre versement pour cette commande n&apos;a pas lieu.</li>
-        <li>Vous devez marquer le retrait via le scan dans l&apos;application vendeur ou la confirmation in-app. Le scan fait foi du retrait.</li>
+        <li>Vous devez marquer le retrait via le scan QR de l&apos;application vendeur, la saisie du PIN dans l&apos;application vendeur, ou la saisie du PIN dans le portail web vendeur. Nous traitons l&apos;enregistrement de vérification comme preuve du retrait, et le vendeur qui confirme est réputé reconnaître que les biens corrects ont été remis au porteur de l&apos;identifiant.</li>
+        <li>Vous ne devez ni accepter, ni enregistrer, ni faciliter un retrait sans un scan QR ou une saisie de PIN valide sur nos systèmes. Remettre des biens sans vérification est à vos propres risques — vous pourriez ne pas être payé pour cette commande et vous n&apos;aurez aucun recours contre Ékié pour la perte.</li>
         <li>Vous acceptez la grille tarifaire en vigueur au moment de chaque commande. Nous donnons un préavis d&apos;au moins 15 jours pour toute modification de la grille tarifaire.</li>
       </ul>
 
-      <h2>10. Propriété intellectuelle</h2>
+      <h2>11. Propriété intellectuelle</h2>
       <p>L&apos;ensemble des contenus de la plateforme (marque, logo, textes, graphismes, logiciels, design) appartient à EKIE LTD ou à ses concédants. Vous ne pouvez ni copier, ni modifier, ni redistribuer, ni créer d&apos;œuvres dérivées sans notre autorisation écrite. Vous conservez la propriété de tout contenu que vous publiez sur la plateforme (fiches produit, photos de profil, etc.), mais vous nous accordez une licence mondiale, gratuite et non exclusive d&apos;utilisation de ce contenu aux fins d&apos;exploitation du service.</p>
 
-      <h2>11. Limitation de responsabilité</h2>
+      <h2>12. Limitation de responsabilité</h2>
       <p>Dans les limites autorisées par le droit camerounais, notre responsabilité totale envers vous au titre des présentes Conditions (contractuelle, délictuelle, légale ou autre) est plafonnée au montant total des frais que vous nous avez versés au cours des douze (12) mois précédant l&apos;événement à l&apos;origine de la réclamation.</p>
       <p>Nous ne sommes pas responsables des dommages indirects, accessoires ou consécutifs, de la perte de profit, de la perte de données ou de la perte d&apos;opportunité, même si nous avions connaissance de leur possibilité. Aucune disposition des présentes Conditions ne limite notre responsabilité en cas de fraude, de faute intentionnelle, ou pour toute responsabilité qui ne peut être exclue selon le droit camerounais.</p>
       <p>Les prestataires partenaires (écoles, hôpitaux, vendeurs marketplace, prestataires de services professionnels) sont des tiers indépendants. Nous ne sommes pas responsables de la qualité, du délai ou de la licéité du service qu&apos;ils vous fournissent&nbsp;; nous sommes responsables de l&apos;exploitation de la couche de paiement et de coordination.</p>
 
-      <h2>12. Indemnisation</h2>
+      <h2>13. Indemnisation</h2>
       <p>Vous vous engagez à indemniser et à tenir EKIE LTD, ses dirigeants, employés et partenaires indemnes de toute réclamation, perte ou dépense (y compris les frais juridiques raisonnables) résultant de votre violation des présentes Conditions, de votre usage abusif de la plateforme ou de la violation des droits d&apos;un tiers.</p>
 
-      <h2>13. Suspension et clôture</h2>
+      <h2>14. Suspension et clôture</h2>
       <p>Nous pouvons suspendre ou clôturer votre compte, avec ou sans préavis, si&nbsp;:</p>
       <ul>
         <li>vous enfreignez les présentes Conditions&nbsp;;</li>
@@ -208,14 +252,14 @@ export default function TermsPage() {
       </ul>
       <p>Vous pouvez clôturer votre compte à tout moment en écrivant à <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a>. Les transactions en cours et les versements en attente seront réglés conformément aux présentes Conditions avant la clôture du compte.</p>
 
-      <h2>14. Droit applicable et règlement des différends</h2>
+      <h2>15. Droit applicable et règlement des différends</h2>
       <p>Les présentes Conditions sont régies par le droit de la <strong>République du Cameroun</strong> et par les instruments <strong>OHADA</strong> applicables. Tout différend né des présentes ou en lien avec celles-ci sera soumis en premier lieu à une médiation de bonne foi. En cas d&apos;échec de la médiation dans un délai de 30 jours, le différend sera porté devant les <strong>tribunaux compétents de Douala</strong>.</p>
       <p>Aucune disposition de cette clause ne limite les droits impératifs que vous détenez en matière de protection des consommateurs selon le droit de votre pays de résidence.</p>
 
-      <h2>15. Modification des Conditions</h2>
+      <h2>16. Modification des Conditions</h2>
       <p>Nous pouvons mettre à jour ces Conditions. La date «&nbsp;dernière mise à jour&nbsp;» en tête indique la version en vigueur. Les modifications substantielles prennent effet 15 jours après notification.</p>
 
-      <h2>16. Contact</h2>
+      <h2>17. Contact</h2>
       <ul>
         <li><strong>Général</strong>&nbsp;: <a href="mailto:support@myekie.com" className="text-green font-medium">support@myekie.com</a></li>
         <li><strong>Juridique / protection des données</strong>&nbsp;: <a href="mailto:legal@myekie.com" className="text-green font-medium">legal@myekie.com</a></li>
