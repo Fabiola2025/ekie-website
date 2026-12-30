@@ -18,7 +18,7 @@
 
 'use client';
 
-import {acceptPolicy,policyVersion} from '@/lib/acceptPolicy';
+import Shop from './Shop';
 import { API_BASE as ekieOrigin } from '@/lib/api-origin';
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
@@ -48,7 +48,8 @@ interface Vendor {
   store_live?: boolean;
 }
 
-interface Product {
+export interface Product {
+  color_images?: Record<string,string|string[]> | {color:string;images:string[]}[];
   id: string;
   name: string;
   description?: string;
@@ -63,32 +64,10 @@ interface Product {
   ready_now?: boolean;
 }
 
-// Device-region guess, used to route checkout provider (v1 always CinetPay,
-// but the backend records the region so a future Flutterwave split can read
-// it without a frontend change). Null when the device can't say.
-function detectRegion(): string | null {
-  try {
-    const loc = (Intl as any)?.DateTimeFormat?.().resolvedOptions?.().locale as string | undefined;
-    if (loc && loc.includes('-')) {
-      const reg = loc.split('-').pop() || '';
-      if (/^[A-Za-z]{2}$/.test(reg)) return reg.toUpperCase();
-    }
-  } catch {}
-  try {
-    if (typeof navigator !== 'undefined' && navigator.language && navigator.language.includes('-')) {
-      const reg = navigator.language.split('-').pop() || '';
-      if (/^[A-Za-z]{2}$/.test(reg)) return reg.toUpperCase();
-    }
-  } catch {}
-  return null;
-}
-
 const API_URL = ekieOrigin;
 const APP_STORE_URL = 'https://apps.apple.com/app/ekie';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ekie.app';
 
-const formatXAF = (n: number) =>
-  Number(n || 0).toLocaleString('en-US') + ' XAF';
 
 // Local copy — kept inline so this page is self-contained. The global i18n
 // file is for shared chrome (Nav, Footer, CookieBanner); per-page copy that
@@ -210,92 +189,6 @@ export default function VendorStorePage() {
   const [error, setError] = useState(false);
   const [sharedToast, setSharedToast] = useState(false);
 
-  // Buy flow state — a single product is selected for checkout at a time.
-  // Cart-of-many is a Phase 2 addition; v1 is "tap a product, buy that one".
-  const [buyProduct, setBuyProduct] = useState<Product | null>(null);
-  const [buyQty, setBuyQty] = useState(1);
-  const [buyerName, setBuyerName] = useState('');
-  const [buyerPhone, setBuyerPhone] = useState('');
-  const [buyerEmail, setBuyerEmail] = useState('');
-  const [paying, setPaying] = useState(false);
-  const [payError, setPayError] = useState('');
-
-  const [selectedSize, selectSize] = useState('');
-  const [selectedColor, selectColor] = useState('');
-  const [region, setRegion] = useState('CM');
-  const [price, setPrice] = useState<{key:string; vendor_receives:number; customer_total:number} | null>();
-  const key = JSON.stringify({ vendorId: id, productId: buyProduct?.id, quantity: buyQty, buyerRegion: region, quoteOnly: true });
-  const quote = price?.key === key ? price : null;
-  useEffect(() => {
-    if (!buyProduct) return;
-    let active = true;
-    setPrice(undefined);
-    fetch(API_URL + '/api/marketplace/initiate-web', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key,
-    }).then(res => res.json()).then(data => {
-      if (active) setPrice(data.quote ? {...data.quote, key} : null);
-    }).catch(() => { if (active) setPrice(null); });
-    return () => { active = false; };
-  }, [buyProduct, key]);
-
-  const openBuy = (p: Product) => {
-    selectSize('');
-    selectColor('');
-    setRegion(detectRegion() || 'CM');
-    setBuyProduct(p);
-    setBuyQty(1);
-    setPayError('');
-  };
-  const closeBuy = () => {
-    if (paying) return;
-    setBuyProduct(null);
-    setPayError('');
-  };
-
-  const startCheckout = async () => {
-    if (!buyProduct || !vendor) return;
-    if (buyerName.trim().length < 2) { setPayError(t.payError); return; }
-    if (buyerPhone.trim().length < 6) { setPayError(t.payError); return; }
-    if (!quote) return;
-    if ((buyProduct.sizes?.some(Boolean) && !selectedSize) || (buyProduct.colors?.some(Boolean) && !selectedColor)) {
-      setPayError(lang === 'fr' ? 'Sélectionnez les options du produit.' : 'Choose your product options.');
-      return;
-    }
-    if(!(await acceptPolicy(lang==='fr')))return;
-    setPaying(true);
-    setPayError('');
-    try {
-      const res = await fetch(`${API_URL}/api/marketplace/initiate-web`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-        policyVersion,
-          vendorId: vendor.id,
-          productId: buyProduct.id,
-          quantity: buyQty,
-          buyerName: buyerName.trim(),
-          buyerPhone: buyerPhone.trim(),
-          buyerEmail: buyerEmail.trim() || undefined,
-          lang,
-          buyerRegion: region, selectedSize, selectedColor, expectedTotal: quote.customer_total,
-        }),
-      });
-      const data = await res.json();
-      if (data.success && data.paymentUrl) {
-        // Redirect the browser to CinetPay's hosted page. The customer picks
-        // MoMo vs card there, pays, and lands back on /api/payments/return
-        // which routes to our success/failed page.
-        window.location.href = data.paymentUrl;
-        return;
-      }
-      setPayError(data.message || t.payError);
-    } catch {
-      setPayError(t.payError);
-    } finally {
-      setPaying(false);
-    }
-  };
-
   useEffect(() => {
     if (!id) return;
     fetch(`${API_URL}/api/marketplace/vendors/${id}`)
@@ -318,10 +211,7 @@ export default function VendorStorePage() {
     return [vendor.quartier, vendor.city].filter(Boolean).join(', ');
   }, [vendor]);
 
-  const minPrice = useMemo(() => {
-    if (!products.length) return 0;
-    return Math.min(...products.map(p => Number(p.price) || 0));
-  }, [products]);
+
 
   const todayHours = useMemo(() => {
     if (!vendor?.working_hours) return null;
@@ -512,65 +402,7 @@ export default function VendorStorePage() {
         </div>
       </section>
 
-      {/* PRODUCTS */}
-      <section className="py-12 bg-white border-t border-border">
-        <div className="max-w-4xl mx-auto px-6 lg:px-10">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-green mb-2 flex items-center gap-2">
-            <ShoppingBag className="w-6 h-6 text-gold" /> {t.products}
-          </h2>
-          {minPrice > 0 && products.length > 1 && (
-            <p className="text-muted text-sm mb-6">
-              {t.from} <span className="text-green font-bold">{formatXAF(minPrice)}</span>
-            </p>
-          )}
-
-          {products.length === 0 ? (
-            <p className="text-muted py-12 text-center">{t.noProducts}</p>
-          ) : (
-            <div className="ek-catalog grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
-              {products.map(p => (
-                <article
-                  key={p.id}
-                  className="bg-white rounded-2xl border border-border overflow-hidden flex flex-col hover:shadow-card transition-shadow"
-                >
-                  <div className="aspect-square bg-cream relative overflow-hidden">
-                    {(p.image_url || p.photos?.[0] || p.image_url_2 || p.image_url_3) ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={p.image_url || p.photos?.[0] || p.image_url_2 || p.image_url_3}
-                        alt={p.name}
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-gold/40">
-                        <ShoppingBag className="w-10 h-10" />
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-3 md:p-4 flex-1 flex flex-col">
-                    <h3 className="font-semibold text-sm text-ink mb-1 line-clamp-2">{p.name}</h3>
-                    <div className="mt-auto flex items-baseline justify-between pt-2">
-                      <span className="text-sm font-bold text-green">{formatXAF(Number(p.price))}</span>
-                    </div>
-                    {/* In-browser buy — opens the modal to collect buyer
-                        details, then POSTs /api/marketplace/initiate-web and
-                        redirects to CinetPay's hosted checkout. Buyer's card
-                        and MoMo details never touch our servers. */}
-                    <button
-                      disabled={!vendor.store_live || p.stock === 0}
-                      onClick={() => openBuy(p)}
-                      className="mt-3 inline-flex items-center justify-center gap-1.5 bg-green text-white rounded-full px-3 py-2 text-xs font-semibold hover:bg-green-2 transition-colors"
-                    >
-                      <ShoppingBag className="w-3 h-3" /> {!vendor.store_live ? (lang === 'fr' ? 'Boutique fermée' : 'Shop closed') : p.stock === 0 ? (lang === 'fr' ? 'Épuisé' : 'Sold out') : t.buyNow}
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
+      <Shop key={id} id={id} products={products} fr={lang==='fr'} open={!!vendor.store_live}/>
       {/* GET THE APP — the download prompt that makes the shareable web page
           a conversion surface rather than a feature-complete store. */}
       <section className="py-16 bg-gradient-to-br from-green to-green-2 text-white">
@@ -612,160 +444,6 @@ export default function VendorStorePage() {
 
       <Footer />
 
-      {/* ─── CHECKOUT MODAL ──────────────────────────────────────
-          Rendered conditionally, in-flow (not position:fixed so it
-          plays nicely inside embeds). Backdrop is a full-viewport dark
-          overlay; the panel is centered and vertically scrolls when
-          the form overflows on a short mobile screen. */}
-      {buyProduct && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="checkout-title"
-          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 overflow-y-auto"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeBuy();
-          }}
-        >
-          <div className="bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 md:p-7 shadow-2xl animate-in fade-in zoom-in-95">
-            <div className="flex items-start justify-between gap-4 mb-1">
-              <div>
-                <p className="text-xs font-bold text-gold uppercase tracking-wider">{t.checkout}</p>
-                <h3 id="checkout-title" className="font-display text-xl font-bold text-green mt-1 leading-tight">
-                  {buyProduct.name}
-                </h3>
-                <p className="text-xs text-muted mt-1">
-                  {formatXAF(Number(buyProduct.price))} {buyQty > 1 ? `× ${buyQty}` : ''}
-                </p>
-              </div>
-              <button
-                onClick={closeBuy}
-                disabled={paying}
-                className="text-muted hover:text-ink text-2xl leading-none disabled:opacity-40"
-                aria-label={t.cancelBtn}
-              >
-                ×
-              </button>
-            </div>
-
-            <p className="text-sm text-muted mt-3 mb-5">{t.checkoutSub}</p>
-
-            {/* Quantity stepper */}
-            <div className="flex items-center justify-between mb-4 bg-cream rounded-2xl px-4 py-3">
-              <span className="text-sm font-semibold text-ink">{t.quantityLabel}</span>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setBuyQty(q => Math.max(1, q - 1))}
-                  disabled={paying || buyQty <= 1}
-                  aria-label={t.qtyMinus}
-                  className="w-8 h-8 rounded-full border border-border text-green font-bold hover:bg-green hover:text-white transition-colors disabled:opacity-30"
-                >
-                  −
-                </button>
-                <span className="w-8 text-center font-bold text-ink">{buyQty}</span>
-                <button
-                  type="button"
-                  onClick={() => setBuyQty(q => Math.min(99, buyProduct.stock ?? 99, q + 1))}
-                  disabled={paying}
-                  aria-label={t.qtyPlus}
-                  className="w-8 h-8 rounded-full border border-border text-green font-bold hover:bg-green hover:text-white transition-colors disabled:opacity-30"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-ink mb-1.5">{t.buyerName}</label>
-                <input
-                  type="text"
-                  value={buyerName}
-                  onChange={e => setBuyerName(e.target.value)}
-                  disabled={paying}
-                  className="w-full px-4 py-3 rounded-xl border border-border text-sm focus:outline-none focus:border-green"
-                  placeholder=" "
-                  autoComplete="name"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-ink mb-1.5">{t.buyerPhone}</label>
-                <input
-                  type="tel"
-                  value={buyerPhone}
-                  onChange={e => setBuyerPhone(e.target.value)}
-                  disabled={paying}
-                  className="w-full px-4 py-3 rounded-xl border border-border text-sm focus:outline-none focus:border-green"
-                  placeholder="+237 6XX XXX XXX"
-                  autoComplete="tel"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-ink mb-1.5">{t.buyerEmail}</label>
-                <input
-                  type="email"
-                  value={buyerEmail}
-                  onChange={e => setBuyerEmail(e.target.value)}
-                  disabled={paying}
-                  className="w-full px-4 py-3 rounded-xl border border-border text-sm focus:outline-none focus:border-green"
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                />
-              </div>
-            </div>
-
-            {[
-              { label: lang === 'fr' ? 'Taille' : 'Size', options: buyProduct.sizes, choice: selectedSize, select: selectSize },
-              { label: lang === 'fr' ? 'Couleur' : 'Colour', options: buyProduct.colors, choice: selectedColor, select: selectColor },
-            ].map(({label,options,choice,select}) => options?.some(Boolean) && <fieldset key={label} className="mt-4" disabled={paying}>
-              <legend className="font-semibold text-sm mb-2">{label}</legend>
-              {options.filter(Boolean).map(o => <button key={o} type="button" aria-pressed={o === choice} className={'border rounded-full px-4 py-2 mr-2 mb-2 ' + (o === choice ? 'bg-green text-white' : '')} onClick={() => select(o)}>{o}</button>)}
-            </fieldset>)}
-            <label className="block text-sm mt-4">{lang === 'fr' ? 'Lieu de paiement' : 'Paying from'}
-              <select disabled={paying} className="block border p-2 rounded-xl mt-1 w-full" value={region === 'CM' ? 'CM' : 'INTL'} onChange={e => setRegion(e.target.value === 'CM' ? 'CM' : 'INTL')}>
-                <option value="CM">{lang === 'fr' ? 'Cameroun' : 'Cameroon'}</option>
-                <option value="INTL">{lang === 'fr' ? 'Hors Cameroun' : 'Outside Cameroon'}</option>
-              </select>
-            </label>
-            {quote && <div className="mt-3 text-sm">
-              <p>{lang === 'fr' ? 'Le vendeur reçoit' : 'Vendor receives'} · {formatXAF(quote.vendor_receives)}</p>
-              <p>{lang === 'fr' ? 'Frais de traitement' : 'Processing fees'} · {formatXAF(quote.customer_total - quote.vendor_receives)}</p>
-              {region !== 'CM' && <p>{lang === 'fr' ? 'Estimation. Vérifiez le montant final sur Flutterwave.' : 'Estimate. Check the final amount on Flutterwave.'}</p>}
-            </div>}
-            {/* Total */}
-            <div className="flex justify-between items-baseline mt-5 pt-4 border-t border-border">
-              <span className="text-sm font-semibold text-muted">{t.totalLabel}</span>
-              <span className="text-2xl font-black text-green">
-                {quote ? formatXAF(quote.customer_total) : price === null ? '—' : '…'}
-              </span>
-            </div>
-
-              {price === null && !payError && (
-                <p role="alert" className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
-                  {lang === 'fr' ? 'Total indisponible. Fermez la fenêtre et réessayez.' : 'We couldn’t load the total. Close checkout and try again.'}
-                </p>
-              )}
-              {payError && (
-              <div className="mt-3 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-                {payError}
-              </div>
-            )}
-
-            <button
-              onClick={startCheckout}
-              disabled={paying || !quote}
-              className="w-full mt-5 bg-green text-white rounded-full py-3.5 text-sm font-bold hover:bg-green-2 disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
-            >
-              {paying ? t.payingNow : t.payNow}
-            </button>
-
-            <p className="text-[11px] text-muted mt-3 text-center leading-relaxed">
-              {region === 'CM' ? t.paySecure : 'Flutterwave · XAF'}
-            </p>
-          </div>
-        </div>
-      )}
     </>
   );
 }

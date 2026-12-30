@@ -74,6 +74,13 @@ function CheckoutSuccessInner() {
         const { payment } = await res.json();
         if (!active) return;
         if (id && payment?.feature_type === 'marketplace' && payment.status === 'SUCCESS' && payment.linked) {
+          try{
+            const key='ekie-checkout-'+id;
+            const saved=JSON.parse(sessionStorage.getItem(key)||'null');
+            if(saved?.storage?.startsWith('ekie-bag-')&&sessionStorage.getItem(saved.storage)===JSON.stringify(saved.cart))
+              sessionStorage.removeItem(saved.storage);
+            sessionStorage.removeItem(key);
+          }catch{}
           setConfirmed({id, ref: payment.merchant_transaction_id});
           return;
         }

@@ -15,6 +15,7 @@
 import { API_BASE as ekieOrigin } from '@/lib/api-origin';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import ReturnLink from '@/components/ReturnLink';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { GraduationCap, Upload, Check, X, FileText, Image as ImageIcon, Loader2, ArrowRight, ArrowLeft } from 'lucide-react';
@@ -190,7 +191,8 @@ export default function ApplySchoolPage() {
               <div className="w-16 h-16 mx-auto bg-green/10 rounded-full flex items-center justify-center mb-6">
                 <Check className="w-8 h-8 text-green" strokeWidth={2.5} />
               </div>
-              <h1 className="font-display text-3xl font-black text-green mb-3">Application submitted</h1>
+              <ReturnLink/>
+          <h1 className="font-display text-3xl font-black text-green mb-3">Application submitted</h1>
               <p className="text-ink/80 mb-6 leading-relaxed">
                 Thank you, <strong>{form.school_name}</strong>. We have received your application and all the documents you uploaded.
                 Our team will review within <strong>3 business days</strong> and get in touch at <a href={`mailto:${form.contact_email}`} className="text-green font-medium underline">{form.contact_email}</a>.
@@ -219,7 +221,8 @@ export default function ApplySchoolPage() {
       <article className="pt-32 pb-24 bg-cream min-h-screen">
         <div className="max-w-3xl mx-auto px-6 lg:px-10">
           <div className="mb-8">
-            <h1 className="font-display text-4xl md:text-5xl font-black text-green mb-2 flex items-center gap-3">
+            <ReturnLink/>
+          <h1 className="font-display text-4xl md:text-5xl font-black text-green mb-2 flex items-center gap-3">
               <GraduationCap className="w-10 h-10" /> Partner with Ékié
             </h1>
             <p className="text-ink/80 leading-relaxed">

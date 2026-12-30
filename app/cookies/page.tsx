@@ -1,4 +1,5 @@
 'use client';
+import ReturnLink from '@/components/ReturnLink';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { useLang } from '@/lib/LanguageProvider';
@@ -99,6 +100,7 @@ export default function CookiesPage() {
       <Nav />
       <article className="pt-32 pb-24 bg-cream min-h-screen">
         <div className="max-w-3xl mx-auto px-6 lg:px-10">
+          <ReturnLink/>
           <h1 className="font-display text-4xl md:text-5xl font-black text-green mb-2">{t.legal.cookies.title}</h1>
           <p className="text-sm text-muted mb-10">{t.legal.cookies.lastUpdated}</p>
           <div className="prose-content text-ink/85 leading-relaxed space-y-4
