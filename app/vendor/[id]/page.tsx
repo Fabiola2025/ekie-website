@@ -18,6 +18,8 @@
 
 'use client';
 
+import {acceptPolicy,policyVersion} from '@/lib/acceptPolicy';
+import { API_BASE as ekieOrigin } from '@/lib/api-origin';
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -51,7 +53,12 @@ interface Product {
   name: string;
   description?: string;
   price: number;
+  sizes?: string[];
+  colors?: string[];
   photos?: string[];
+  image_url?: string;
+  image_url_2?: string;
+  image_url_3?: string;
   stock?: number;
   ready_now?: boolean;
 }
@@ -76,7 +83,7 @@ function detectRegion(): string | null {
   return null;
 }
 
-const API_URL = 'https://api.myekie.com';
+const API_URL = ekieOrigin;
 const APP_STORE_URL = 'https://apps.apple.com/app/ekie';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ekie.app';
 
@@ -112,7 +119,7 @@ const COPY = {
     checkoutSub: "We'll send the receipt here and let the vendor know you're coming.",
     buyerName: 'Full name',
     buyerPhone: 'Phone (with country code)',
-    buyerEmail: 'Email (optional)',
+    buyerEmail: 'Email for your pickup code',
     quantityLabel: 'Quantity',
     qtyMinus: 'Decrease quantity',
     qtyPlus: 'Increase quantity',
@@ -154,7 +161,7 @@ const COPY = {
     checkoutSub: "Nous enverrons le reçu ici et préviendrons le vendeur.",
     buyerName: 'Nom complet',
     buyerPhone: 'Téléphone (avec code pays)',
-    buyerEmail: 'Email (facultatif)',
+    buyerEmail: 'E-mail pour le code de retrait',
     quantityLabel: 'Quantité',
     qtyMinus: 'Diminuer la quantité',
     qtyPlus: 'Augmenter la quantité',
@@ -194,7 +201,8 @@ export default function VendorStorePage() {
   const params = useParams();
   const { lang } = useLang();
   const t = COPY[lang === 'fr' ? 'fr' : 'en'];
-  const id = Array.isArray(params.id) ? params.id[0] : (params.id as string);
+  const path = Array.isArray(params.id) ? params.id[0] : (params.id as string);
+  const id = path.match(/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i)?.[0] ?? path;
 
   const [vendor, setVendor] = useState<Vendor | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
@@ -212,7 +220,28 @@ export default function VendorStorePage() {
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState('');
 
+  const [selectedSize, selectSize] = useState('');
+  const [selectedColor, selectColor] = useState('');
+  const [region, setRegion] = useState('CM');
+  const [price, setPrice] = useState<{key:string; vendor_receives:number; customer_total:number} | null>();
+  const key = JSON.stringify({ vendorId: id, productId: buyProduct?.id, quantity: buyQty, buyerRegion: region, quoteOnly: true });
+  const quote = price?.key === key ? price : null;
+  useEffect(() => {
+    if (!buyProduct) return;
+    let active = true;
+    setPrice(undefined);
+    fetch(API_URL + '/api/marketplace/initiate-web', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key,
+    }).then(res => res.json()).then(data => {
+      if (active) setPrice(data.quote ? {...data.quote, key} : null);
+    }).catch(() => { if (active) setPrice(null); });
+    return () => { active = false; };
+  }, [buyProduct, key]);
+
   const openBuy = (p: Product) => {
+    selectSize('');
+    selectColor('');
+    setRegion(detectRegion() || 'CM');
     setBuyProduct(p);
     setBuyQty(1);
     setPayError('');
@@ -227,6 +256,12 @@ export default function VendorStorePage() {
     if (!buyProduct || !vendor) return;
     if (buyerName.trim().length < 2) { setPayError(t.payError); return; }
     if (buyerPhone.trim().length < 6) { setPayError(t.payError); return; }
+    if (!quote) return;
+    if ((buyProduct.sizes?.some(Boolean) && !selectedSize) || (buyProduct.colors?.some(Boolean) && !selectedColor)) {
+      setPayError(lang === 'fr' ? 'Sélectionnez les options du produit.' : 'Choose your product options.');
+      return;
+    }
+    if(!(await acceptPolicy(lang==='fr')))return;
     setPaying(true);
     setPayError('');
     try {
@@ -234,6 +269,7 @@ export default function VendorStorePage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+        policyVersion,
           vendorId: vendor.id,
           productId: buyProduct.id,
           quantity: buyQty,
@@ -241,7 +277,7 @@ export default function VendorStorePage() {
           buyerPhone: buyerPhone.trim(),
           buyerEmail: buyerEmail.trim() || undefined,
           lang,
-          buyerRegion: detectRegion(),
+          buyerRegion: region, selectedSize, selectedColor, expectedTotal: quote.customer_total,
         }),
       });
       const data = await res.json();
@@ -267,6 +303,7 @@ export default function VendorStorePage() {
       .then(data => {
         if (data.success && data.vendor) {
           setVendor(data.vendor);
+          document.title = data.vendor.business_name + ' — Ékié';
           setProducts(Array.isArray(data.products) ? data.products : []);
         } else {
           setError(true);
@@ -361,7 +398,7 @@ export default function VendorStorePage() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
           </div>
         ) : (
-          <div className="h-40 md:h-52 w-full bg-gradient-to-br from-green to-green-2" />
+          <div className="ek-store-cover h-40 md:h-52 w-full bg-gradient-to-br from-green to-green-2" />
         )}
 
         {/* Back chip, overlaid on hero */}
@@ -380,7 +417,7 @@ export default function VendorStorePage() {
         <div className="max-w-4xl mx-auto px-6 lg:px-10">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div className="flex-1 min-w-0">
-              <h1 className="font-display text-3xl md:text-4xl font-bold text-green mb-2 leading-tight">
+              <h1 className="font-display text-3xl md:text-4xl font-bold text-green mb-2 leading-tight break-words tracking-tight">
                 {vendor.business_name}
               </h1>
               {vendor.categories && vendor.categories.length > 0 && (
@@ -490,17 +527,17 @@ export default function VendorStorePage() {
           {products.length === 0 ? (
             <p className="text-muted py-12 text-center">{t.noProducts}</p>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
+            <div className="ek-catalog grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
               {products.map(p => (
                 <article
                   key={p.id}
-                  className="bg-cream rounded-2xl border border-border overflow-hidden flex flex-col hover:shadow-card transition-shadow"
+                  className="bg-white rounded-2xl border border-border overflow-hidden flex flex-col hover:shadow-card transition-shadow"
                 >
-                  <div className="aspect-square bg-gold/10 relative overflow-hidden">
-                    {p.photos?.[0] ? (
+                  <div className="aspect-square bg-cream relative overflow-hidden">
+                    {(p.image_url || p.photos?.[0] || p.image_url_2 || p.image_url_3) ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
-                        src={p.photos[0]}
+                        src={p.image_url || p.photos?.[0] || p.image_url_2 || p.image_url_3}
                         alt={p.name}
                         className="absolute inset-0 w-full h-full object-cover"
                       />
@@ -510,7 +547,7 @@ export default function VendorStorePage() {
                       </div>
                     )}
                   </div>
-                  <div className="p-3 flex-1 flex flex-col">
+                  <div className="p-3 md:p-4 flex-1 flex flex-col">
                     <h3 className="font-semibold text-sm text-ink mb-1 line-clamp-2">{p.name}</h3>
                     <div className="mt-auto flex items-baseline justify-between pt-2">
                       <span className="text-sm font-bold text-green">{formatXAF(Number(p.price))}</span>
@@ -520,10 +557,11 @@ export default function VendorStorePage() {
                         redirects to CinetPay's hosted checkout. Buyer's card
                         and MoMo details never touch our servers. */}
                     <button
+                      disabled={!vendor.store_live || p.stock === 0}
                       onClick={() => openBuy(p)}
                       className="mt-3 inline-flex items-center justify-center gap-1.5 bg-green text-white rounded-full px-3 py-2 text-xs font-semibold hover:bg-green-2 transition-colors"
                     >
-                      <ShoppingBag className="w-3 h-3" /> {t.buyNow}
+                      <ShoppingBag className="w-3 h-3" /> {!vendor.store_live ? (lang === 'fr' ? 'Boutique fermée' : 'Shop closed') : p.stock === 0 ? (lang === 'fr' ? 'Épuisé' : 'Sold out') : t.buyNow}
                     </button>
                   </div>
                 </article>
@@ -589,7 +627,7 @@ export default function VendorStorePage() {
             if (e.target === e.currentTarget) closeBuy();
           }}
         >
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 md:p-7 shadow-2xl animate-in fade-in zoom-in-95">
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 md:p-7 shadow-2xl animate-in fade-in zoom-in-95">
             <div className="flex items-start justify-between gap-4 mb-1">
               <div>
                 <p className="text-xs font-bold text-gold uppercase tracking-wider">{t.checkout}</p>
@@ -628,7 +666,7 @@ export default function VendorStorePage() {
                 <span className="w-8 text-center font-bold text-ink">{buyQty}</span>
                 <button
                   type="button"
-                  onClick={() => setBuyQty(q => Math.min(99, q + 1))}
+                  onClick={() => setBuyQty(q => Math.min(99, buyProduct.stock ?? 99, q + 1))}
                   disabled={paying}
                   aria-label={t.qtyPlus}
                   className="w-8 h-8 rounded-full border border-border text-green font-bold hover:bg-green hover:text-white transition-colors disabled:opacity-30"
@@ -677,15 +715,38 @@ export default function VendorStorePage() {
               </div>
             </div>
 
+            {[
+              { label: lang === 'fr' ? 'Taille' : 'Size', options: buyProduct.sizes, choice: selectedSize, select: selectSize },
+              { label: lang === 'fr' ? 'Couleur' : 'Colour', options: buyProduct.colors, choice: selectedColor, select: selectColor },
+            ].map(({label,options,choice,select}) => options?.some(Boolean) && <fieldset key={label} className="mt-4" disabled={paying}>
+              <legend className="font-semibold text-sm mb-2">{label}</legend>
+              {options.filter(Boolean).map(o => <button key={o} type="button" aria-pressed={o === choice} className={'border rounded-full px-4 py-2 mr-2 mb-2 ' + (o === choice ? 'bg-green text-white' : '')} onClick={() => select(o)}>{o}</button>)}
+            </fieldset>)}
+            <label className="block text-sm mt-4">{lang === 'fr' ? 'Lieu de paiement' : 'Paying from'}
+              <select disabled={paying} className="block border p-2 rounded-xl mt-1 w-full" value={region === 'CM' ? 'CM' : 'INTL'} onChange={e => setRegion(e.target.value === 'CM' ? 'CM' : 'INTL')}>
+                <option value="CM">{lang === 'fr' ? 'Cameroun' : 'Cameroon'}</option>
+                <option value="INTL">{lang === 'fr' ? 'Hors Cameroun' : 'Outside Cameroon'}</option>
+              </select>
+            </label>
+            {quote && <div className="mt-3 text-sm">
+              <p>{lang === 'fr' ? 'Le vendeur reçoit' : 'Vendor receives'} · {formatXAF(quote.vendor_receives)}</p>
+              <p>{lang === 'fr' ? 'Frais de traitement' : 'Processing fees'} · {formatXAF(quote.customer_total - quote.vendor_receives)}</p>
+              {region !== 'CM' && <p>{lang === 'fr' ? 'Estimation. Vérifiez le montant final sur Flutterwave.' : 'Estimate. Check the final amount on Flutterwave.'}</p>}
+            </div>}
             {/* Total */}
             <div className="flex justify-between items-baseline mt-5 pt-4 border-t border-border">
               <span className="text-sm font-semibold text-muted">{t.totalLabel}</span>
               <span className="text-2xl font-black text-green">
-                {formatXAF(Number(buyProduct.price) * buyQty)}
+                {quote ? formatXAF(quote.customer_total) : price === null ? '—' : '…'}
               </span>
             </div>
 
-            {payError && (
+              {price === null && !payError && (
+                <p role="alert" className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+                  {lang === 'fr' ? 'Total indisponible. Fermez la fenêtre et réessayez.' : 'We couldn’t load the total. Close checkout and try again.'}
+                </p>
+              )}
+              {payError && (
               <div className="mt-3 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
                 {payError}
               </div>
@@ -693,14 +754,14 @@ export default function VendorStorePage() {
 
             <button
               onClick={startCheckout}
-              disabled={paying}
+              disabled={paying || !quote}
               className="w-full mt-5 bg-green text-white rounded-full py-3.5 text-sm font-bold hover:bg-green-2 disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
             >
               {paying ? t.payingNow : t.payNow}
             </button>
 
             <p className="text-[11px] text-muted mt-3 text-center leading-relaxed">
-              {t.paySecure}
+              {region === 'CM' ? t.paySecure : 'Flutterwave · XAF'}
             </p>
           </div>
         </div>

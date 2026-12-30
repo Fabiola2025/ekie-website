@@ -17,6 +17,7 @@
 // Server-side amount validation happens on backend — client just sends
 // fee item IDs, backend recomputes the true total from the DB.
 
+import {acceptPolicy,policyVersion} from '@/lib/acceptPolicy';
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -117,7 +118,7 @@ export default function StudentPayPage() {
         const [s, st, fs] = await Promise.all([
           fetchSchool(slug),
           fetchStudent(slug, studentId, lastName),
-          fetchStudentFees(slug, studentId),
+          fetchStudentFees(slug, studentId, lastName),
         ]);
         if (cancelled) return;
         if (!s || !st) {
@@ -281,6 +282,7 @@ export default function StudentPayPage() {
       return;
     }
 
+    if(!(await acceptPolicy(lang==='fr')))return;
     setSubmitting(true);
     try {
       // Build feeItemAmounts object from customAmounts Map (only fees with custom amounts)
@@ -289,6 +291,8 @@ export default function StudentPayPage() {
         if (selected.has(feeId)) feeItemAmounts[feeId] = amt;
       });
       const res = await initiatePayment({
+        policyVersion,
+        country: country.code, expectedTotal: totals.totalXaf,
         slug,
         studentId,
         feeItemIds: Array.from(selected),

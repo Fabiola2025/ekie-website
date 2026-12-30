@@ -1,4 +1,5 @@
 'use client';
+import { API_BASE as ekieOrigin } from '@/lib/api-origin';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -33,7 +34,7 @@ interface Service {
   photos?: string[];
 }
 
-const API_URL = 'https://api.myekie.com';
+const API_URL = ekieOrigin;
 const APP_STORE_URL = 'https://apps.apple.com/app/ekie';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ekie.app';
 
@@ -101,24 +102,14 @@ export default function StorePage() {
   // ── Found ────────────────────────────────────────────────
   const minPrice = services.length > 0 ? Math.min(...services.map(s => Number(s.price) || 0)) : 0;
   const location = [provider.quartier, provider.city].filter(Boolean).join(', ');
-  const categoryEmoji = (c?: string) => {
-    if (!c) return '🏪';
-    const lc = c.toLowerCase();
-    if (lc.includes('bakery') || lc.includes('boulang')) return '🥖';
-    if (lc.includes('hair') || lc.includes('beauty') || lc.includes('coiffure')) return '💇🏽‍♀️';
-    if (lc.includes('tailor') || lc.includes('fashion') || lc.includes('couture')) return '👗';
-    if (lc.includes('wellness') || lc.includes('bien-être')) return '💆🏽‍♀️';
-    if (lc.includes('food') || lc.includes('restaurant')) return '🍽';
-    return '🏪';
-  };
-  const emoji = categoryEmoji(provider.categories?.[0]);
+  const initials = provider.business_name.trim().split(/\s+/).slice(0,2).map((word:string)=>word[0]).join('').toUpperCase();
 
   return (
     <>
       <Nav />
 
       {/* HERO BANNER */}
-      <section className="bg-gradient-to-br from-green to-green-2 text-white pt-28 pb-12 relative overflow-hidden">
+      <section className="ek-store-cover bg-gradient-to-br from-green to-green-2 text-white pt-28 pb-12 relative overflow-hidden">
         <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-gold/8 blur-3xl" />
         <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-gold/5 blur-3xl" />
 
@@ -129,8 +120,8 @@ export default function StorePage() {
 
           <div className="grid md:grid-cols-[140px_1fr] gap-6 items-start">
             {/* Cover */}
-            <div className="aspect-square bg-gold/15 border border-gold/25 rounded-3xl flex items-center justify-center text-7xl shadow-card">
-              {emoji}
+            <div className="ek-monogram aspect-square bg-gold/15 border border-gold/25 rounded-3xl flex items-center justify-center text-7xl shadow-card">
+              {initials}
             </div>
 
             {/* Info */}
@@ -192,7 +183,7 @@ export default function StorePage() {
                 <p className="text-muted text-sm mb-6">{t.store.from} <span className="text-green font-bold">{formatXAF(minPrice)}</span></p>
               )}
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="ek-services grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {services.map((s) => (
                   <div key={s.id} className="bg-white rounded-2xl border border-border p-5 hover:shadow-card transition-shadow">
                     <h3 className="font-bold text-green mb-1">{s.name}</h3>

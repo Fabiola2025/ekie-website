@@ -56,13 +56,13 @@ export default function FeeBreakdownCard({ breakdown }: Props) {
         </div>
 
         <div className="flex justify-between text-sm">
-          <span className="text-muted">{c.student.ekieFee} (1.5%)</span>
+          <span className="text-muted">{c.student.ekieFee} ({breakdown.method === 'momo' ? '1.5%' : '4%'})</span>
           <span className="text-muted">{formatCurrency(breakdown.ekieFeeXaf, 'XAF')}</span>
         </div>
 
-        {breakdown.method === 'momo' && (
+        {breakdown.processorFeeXaf > 0 && (
           <div className="flex justify-between text-sm">
-            <span className="text-muted">{c.student.cinetpayFee} (1%)</span>
+            <span className="text-muted">{breakdown.method === 'momo' ? c.student.cinetpayFee + ' (2%)' : 'Flutterwave (≈ 4.8%)'}</span>
             <span className="text-muted">{formatCurrency(breakdown.processorFeeXaf, 'XAF')}</span>
           </div>
         )}
@@ -125,13 +125,13 @@ export default function FeeBreakdownCard({ breakdown }: Props) {
         </div>
 
         <div className="flex justify-between text-sm">
-          <span className="text-muted">{c.student.ekieFee} (1.5%)</span>
+          <span className="text-muted">{c.student.ekieFee} ({breakdown.method === 'momo' ? '1.5%' : '4%'})</span>
           <span className="text-muted">{formatCurrency(breakdown.ekieFeeXaf, 'XAF')}</span>
         </div>
 
         <div className="flex justify-between text-sm">
           <span className="text-muted">
-            {CARD_FEE_LABEL[lang] ?? CARD_FEE_LABEL.en} (3%)
+            {CARD_FEE_LABEL[lang] ?? CARD_FEE_LABEL.en} (≈ 4.8%)
           </span>
           <span className="text-muted">{formatCurrency(breakdown.processorFeeXaf, 'XAF')}</span>
         </div>

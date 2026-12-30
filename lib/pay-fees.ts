@@ -11,9 +11,9 @@
  *
  * Two shapes:
  *   1. In-country (Cameroon → CinetPay MoMo):
- *      school + ekieFee (1.5%) + momoFee (1%) = total in XAF only
- *   2. Diaspora (US/UK/CA/EU → dLocal card):
- *      school + ekieFee (1.5%) = total in XAF
+ *      school + ekieFee (1.5%) + momoFee (2%) = total in XAF only
+ *   2. Diaspora (US/UK/CA/EU → Flutterwave card):
+ *      school + ekieFee (4%) + indicative card fee (4.8%)
  *      Approximate cost in local currency shown separately
  *      (Card processor's rate is what actually gets charged.)
  *
@@ -30,11 +30,9 @@ import {
 
 // ─── Rate constants (in sync with backend) ─────────────────────────────
 const EKIE_FEE_RATE = 0.015;          // 1.5% — Ékié platform fee
-const MOMO_FEE_RATE = 0.01;           // 1% — CinetPay MoMo processing (in-country)
-// PSP fee for card payments (diaspora path via dLocal).
-// PLACEHOLDER: 3% — update once dLocal confirms actual Cameroon card rate.
-// Cross-border card processing is typically 2.9-4%.
-const CARD_FEE_RATE = 0.03;           // 3% — dLocal card processing (diaspora)
+const MOMO_FEE_RATE = 0.02;
+// PSP fee for card payments (diaspora path via Flutterwave).
+const CARD_FEE_RATE = 0.048; // Indicative international card fee. Hosted checkout determines actual fees.
 
 export type PaymentMethod = 'momo' | 'card';
 
@@ -42,7 +40,7 @@ export type FeeBreakdown = {
   method: PaymentMethod;
   schoolReceivesXaf: number;
   ekieFeeXaf: number;
-  processorFeeXaf: number;           // 0 for card (dLocal absorbs)
+  processorFeeXaf: number;
   totalXaf: number;
   currency: string;                   // display currency (XAF, USD, EUR, ...)
   totalInLocalCurrency: number | null;  // null for XAF (no conversion needed)
@@ -54,7 +52,7 @@ export type FeeBreakdown = {
 
 /**
  * Determine which payment method a country uses.
- * Cameroon → MoMo (CinetPay). Everyone else → Card (dLocal).
+ * Cameroon → MoMo (CinetPay). Everyone else → Card (Flutterwave).
  */
 export function paymentMethodForCountry(country: CountryInfo): PaymentMethod {
   return country.code === 'CM' ? 'momo' : 'card';
@@ -86,7 +84,7 @@ export function computeFeesSync(
   rate: FxRate | null
 ): FeeBreakdown {
   const method = paymentMethodForCountry(country);
-  const ekieFeeXaf = Math.round(schoolReceivesXaf * EKIE_FEE_RATE);
+  const ekieFeeXaf = Math.round(schoolReceivesXaf * (method === 'momo' ? EKIE_FEE_RATE : 0.04));
 
   if (method === 'momo') {
     // In-country: XAF only, MoMo fee shown separately.
@@ -107,7 +105,7 @@ export function computeFeesSync(
     };
   }
 
-  // Diaspora path: card via dLocal.
+  // Diaspora path: card via Flutterwave.
   const cardFeeXaf = Math.round(schoolReceivesXaf * CARD_FEE_RATE);
   const totalXaf = schoolReceivesXaf + ekieFeeXaf + cardFeeXaf;
   const currency = country.currency;
@@ -156,7 +154,7 @@ export async function computeFees(
   country: CountryInfo
 ): Promise<FeeBreakdown> {
   const method = paymentMethodForCountry(country);
-  const ekieFeeXaf = Math.round(schoolReceivesXaf * EKIE_FEE_RATE);
+  const ekieFeeXaf = Math.round(schoolReceivesXaf * (method === 'momo' ? EKIE_FEE_RATE : 0.04));
 
   if (method === 'momo') {
     // In-country: XAF only, MoMo fee shown separately.
@@ -177,7 +175,7 @@ export async function computeFees(
     };
   }
 
-  // Diaspora path: card via dLocal.
+  // Diaspora path: card via Flutterwave.
   // Card processor fee shown as separate line (parent pays on top model).
   const cardFeeXaf = Math.round(schoolReceivesXaf * CARD_FEE_RATE);
   const totalXaf = schoolReceivesXaf + ekieFeeXaf + cardFeeXaf;

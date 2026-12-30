@@ -53,9 +53,9 @@ export default function TermsPage() {
       <h2>7. Refunds</h2>
       <p>Refunds are governed by our <a href="/refund-policy" className="text-green font-medium underline">Refund Policy</a>, which forms part of these Terms. The headline rules:</p>
       <ul>
-        <li><strong>Marketplace orders not picked up within 48 hours</strong> are automatically refunded to the original payment method.</li>
+        <li>Use the pickup deadline shown on your order. Uncollected orders are checked for refund eligibility.</li>
         <li><strong>Completed services</strong> (school fees transferred to the school, consultations attended, goods collected) are not refundable, except where the law requires otherwise.</li>
-        <li>Refunds return to the original payment method within <strong>1–3 business days</strong> for CinetPay (local MoMo) and <strong>5–7 business days</strong> for Flutterwave (cards, diaspora MoMo).</li>
+        <li>Approved refunds return to the original payment source. Card refunds generally take 3–15 business days after initiation.</li>
       </ul>
 
       <h2>8. Pickup verification and your PIN</h2>
@@ -94,7 +94,7 @@ export default function TermsPage() {
       <p>If you have been onboarded as a vendor, additional terms apply:</p>
       <ul>
         <li>You must complete vendor KYC (business registration, ID, bank or MoMo account for payouts) before going live.</li>
-        <li>Marketplace orders have a <strong>48-hour pickup window</strong>. We send a reminder at the halfway mark (24 hours). If the beneficiary has not collected within 48 hours, the order is cancelled and the buyer refunded, and your payout for that order does not happen.</li>
+        <li>Use the pickup deadline shown on your order. Uncollected orders are checked for refund eligibility.</li>
         <li>You must mark pickup via the vendor app&apos;s QR scan, the vendor app&apos;s PIN entry, or the vendor web portal&apos;s PIN entry. We treat the verification record as proof of pickup, and the vendor confirming is treated as acknowledging that the correct goods were handed over to the holder of the credential.</li>
         <li>You must not accept, record, or facilitate a pickup without a valid QR scan or PIN entry on our systems. Handing over goods without verification is at your own risk — you may not be paid for that order and will have no claim against Ékié for the loss.</li>
         <li>You accept the fee schedule in force at the time of each order. We give at least 15 days&apos; notice of changes to the fee schedule.</li>
@@ -184,9 +184,9 @@ export default function TermsPage() {
       <h2>7. Remboursements</h2>
       <p>Les remboursements sont régis par notre <a href="/refund-policy" className="text-green font-medium underline">Politique de Remboursement</a>, qui fait partie intégrante des présentes Conditions. En résumé&nbsp;:</p>
       <ul>
-        <li><strong>Les commandes marketplace non retirées dans les 48 heures</strong> sont automatiquement remboursées sur le moyen de paiement d&apos;origine.</li>
+        <li>Respectez le délai indiqué sur la commande. Les commandes non retirées sont examinées avant remboursement.</li>
         <li><strong>Les services effectués</strong> (frais de scolarité transférés à l&apos;école, consultations honorées, biens retirés) ne sont pas remboursables, sauf obligation légale contraire.</li>
-        <li>Les remboursements reviennent sur le moyen de paiement d&apos;origine sous <strong>1 à 3 jours ouvrés</strong> pour CinetPay (MoMo local) et <strong>5 à 7 jours ouvrés</strong> pour Flutterwave (cartes, MoMo diaspora).</li>
+        <li>Les remboursements approuvés reviennent au moyen de paiement initial. Pour les cartes, prévoyez environ 3 à 15 jours ouvrés après le lancement du remboursement.</li>
       </ul>
 
       <h2>8. Vérification du retrait et votre code PIN</h2>
@@ -225,7 +225,7 @@ export default function TermsPage() {
       <p>Si vous êtes enregistré·e en tant que vendeur, les conditions supplémentaires suivantes s&apos;appliquent&nbsp;:</p>
       <ul>
         <li>Vous devez compléter le KYC vendeur (immatriculation, pièce d&apos;identité, compte bancaire ou MoMo pour les versements) avant la mise en service.</li>
-        <li>Les commandes marketplace ont un <strong>délai de retrait de 48 heures</strong>. Nous envoyons un rappel à mi-parcours (24 heures). Si le·la bénéficiaire n&apos;a pas retiré la commande sous 48 heures, celle-ci est annulée et l&apos;acheteur·se remboursé·e, et votre versement pour cette commande n&apos;a pas lieu.</li>
+        <li>Respectez le délai indiqué sur la commande. Les commandes non retirées sont examinées avant remboursement.</li>
         <li>Vous devez marquer le retrait via le scan QR de l&apos;application vendeur, la saisie du PIN dans l&apos;application vendeur, ou la saisie du PIN dans le portail web vendeur. Nous traitons l&apos;enregistrement de vérification comme preuve du retrait, et le vendeur qui confirme est réputé reconnaître que les biens corrects ont été remis au porteur de l&apos;identifiant.</li>
         <li>Vous ne devez ni accepter, ni enregistrer, ni faciliter un retrait sans un scan QR ou une saisie de PIN valide sur nos systèmes. Remettre des biens sans vérification est à vos propres risques — vous pourriez ne pas être payé pour cette commande et vous n&apos;aurez aucun recours contre Ékié pour la perte.</li>
         <li>Vous acceptez la grille tarifaire en vigueur au moment de chaque commande. Nous donnons un préavis d&apos;au moins 15 jours pour toute modification de la grille tarifaire.</li>

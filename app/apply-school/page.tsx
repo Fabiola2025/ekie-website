@@ -12,13 +12,14 @@
 //   POST /api/schools/applications/:id/upload-doc  — per document (multipart)
 //   POST /api/schools/applications/:id/submit   — finalize (checks required docs server-side)
 
+import { API_BASE as ekieOrigin } from '@/lib/api-origin';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { GraduationCap, Upload, Check, X, FileText, Image as ImageIcon, Loader2, ArrowRight, ArrowLeft } from 'lucide-react';
 
-const API_URL = 'https://api.myekie.com';
+const API_URL = ekieOrigin;
 
 interface DocSpec {
   required: boolean;

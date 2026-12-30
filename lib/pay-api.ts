@@ -8,14 +8,13 @@
 //   GET  /api/payments/public-status/:id (receipt data for success/failed pages)
 //
 // Security notes:
-//   - All URLs hardcoded to https://api.myekie.com — no env-var overrides
-//     accepted from client bundle
+//   - The build selects the production or isolated staging origin.
 //   - No auth token needed for these public endpoints (they're intended
 //     for parent web payment flow)
 //   - Payments always redirect to CinetPay's hosted checkout — Ékié never
 //     handles card/MoMo credentials directly
 
-const API_URL = 'https://api.myekie.com';
+import { API_BASE as API_URL } from '@/lib/api-origin';
 
 // ── Types ─────────────────────────────────────────────────────
 
@@ -110,19 +109,22 @@ export async function fetchStudent(
 export async function fetchStudentFees(
   slug: string,
   studentId: string,
+  lastName: string,
 ): Promise<FeeItem[]> {
   const url =
     `${API_URL}/api/schools/pay/${encodeURIComponent(slug)}` +
-    `/student/${encodeURIComponent(studentId)}/fees`;
+    `/student/${encodeURIComponent(studentId)}/fees?last_name=${encodeURIComponent(lastName)}`;
   const res = await fetch(url);
-  if (res.status === 404) return [];
   if (!res.ok) throw new Error(`Fees fetch failed (${res.status})`);
   const data = await res.json();
-  if (!data.success || !Array.isArray(data.feeItems)) return [];
+  if (!data.success || !Array.isArray(data.feeItems)) throw new Error('Fees unavailable');
   return data.feeItems;
 }
 
 export async function initiatePayment(input: {
+  policyVersion:string;
+  country: string;
+  expectedTotal: number;
   slug: string;
   studentId: string;
   feeItemIds: string[];
@@ -139,7 +141,10 @@ export async function initiatePayment(input: {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
+      policyVersion:input.policyVersion,
       slug: input.slug,
+      country: input.country,
+      expectedTotal: input.expectedTotal,
       studentId: input.studentId,
       feeItemIds: input.feeItemIds,
       feeItemAmounts: input.feeItemAmounts,

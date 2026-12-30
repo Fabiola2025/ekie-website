@@ -79,3 +79,41 @@ body {
 .input-base::placeholder { color: #98A2B3; }
 
 textarea.input-base { resize: vertical; min-height: 110px; font-family: inherit; }
+/* Shop covers, catalog and school payment pages */
+.ek-store-cover {
+  background:radial-gradient(ellipse at 90% 100%,#326353 0%,transparent 54%),linear-gradient(125deg,#062e27,#0d4338);
+  border-bottom:3px solid #d8b75b;
+}
+.ek-store-cover::after {
+  content:"";position:absolute;pointer-events:none;width:32rem;height:32rem;bottom:-24rem;right:-5rem;
+  border:1px solid #f2dc9938;border-radius:50%;box-shadow:0 0 0 18px #f2dc9909,0 0 0 48px #f2dc9909;
+}
+.ek-store-cover:is(div){position:relative;overflow:hidden}
+.ek-monogram{font:500 46px Georgia,serif;letter-spacing:-2px;color:#f1d790;max-width:140px;width:100%}
+.ek-catalog article,.ek-services>div,.ek-pay .bg-white.rounded-2xl{
+  border-color:#e1e7e1;box-shadow:0 4px 14px #0b392c08;font-variant-numeric:tabular-nums
+}
+.ek-catalog article h3,.ek-services h3{font-size:16px;letter-spacing:-.015em;line-height:1.35;overflow-wrap:anywhere}
+.ek-catalog article button{min-height:42px;border-radius:10px;font-size:14px}
+.ek-catalog article span.text-green{font-size:16px;letter-spacing:-.02em}
+.ek-catalog img{transition:transform .35s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.ek-catalog article:hover img{transform:scale(1.035)}}
+.ek-pay h1,.ek-pay h2{letter-spacing:-.03em}
+.ek-pay input,.ek-pay select{min-height:44px;font-size:16px}
+.ek-pay input:is([type=checkbox],[type=radio]){min-height:auto}
+:is(.ek-pay,.ek-catalog,.ek-services) :focus-visible{outline:3px solid #b38925;outline-offset:3px}
+@media(max-width:520px){
+  .ek-catalog{gap:16px 10px}
+  .ek-catalog article h3,.ek-catalog article span.text-green{font-size:14px}
+  .ek-monogram{width:76px;font-size:28px;border-radius:20px}
+}
+/* Leave room for both consent choices on small screens. */
+@media(max-width:639px){
+  [role="dialog"][aria-label="Cookie consent"]{padding:8px}
+  [aria-label="Cookie consent"]>div>div{gap:10px;padding:14px}
+  [aria-label="Cookie consent"] h2{font-size:16px;line-height:1.25}
+  [aria-label="Cookie consent"] p{font-size:13px;line-height:1.42;margin-top:4px}
+  [aria-label="Cookie consent"] .flex-col-reverse{display:grid;grid-template-columns:1fr 1fr}
+  [aria-label="Cookie consent"] button{min-height:44px;padding:7px;font-size:13px}
+  .ek-catalog{padding-bottom:36px}
+}

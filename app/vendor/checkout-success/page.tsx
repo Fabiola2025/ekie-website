@@ -13,7 +13,8 @@
 
 'use client';
 
-import { Suspense } from 'react';
+import { API_BASE as ekieOrigin } from '@/lib/api-origin';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Smartphone } from 'lucide-react';
@@ -28,7 +29,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ekie.a
 const COPY = {
   en: {
     title: 'Payment received',
-    sub: 'Your order is confirmed. The vendor has been notified and will prepare it for you.',
+    sub: 'Your payment has been linked to your order.',
     refLabel: 'Reference',
     nextTitle: "What's next",
     next1: "You'll get an email confirmation shortly (if you provided one).",
@@ -41,7 +42,7 @@ const COPY = {
   },
   fr: {
     title: 'Paiement reçu',
-    sub: 'Votre commande est confirmée. Le vendeur a été notifié et va la préparer.',
+    sub: 'Votre paiement a été associé à votre commande.',
     refLabel: 'Référence',
     nextTitle: 'Et maintenant',
     next1: "Vous recevrez un email de confirmation sous peu (si vous en avez fourni un).",
@@ -58,7 +59,37 @@ function CheckoutSuccessInner() {
   const { lang } = useLang();
   const t = COPY[lang === 'fr' ? 'fr' : 'en'];
   const params = useSearchParams();
-  const ref = params.get('ref') || params.get('payment_id') || '';
+  const id = params.get('payment_id');
+  const [confirmed, setConfirmed] = useState<{id:string; ref:string}>();
+  const [delayed, setDelayed] = useState(false);
+  const ref = confirmed?.ref;
+  useEffect(() => {
+    let active = true;
+    let timer: ReturnType<typeof setTimeout>;
+    let tries = 0;
+    setDelayed(false);
+    const check = async () => {
+      try {
+        const res = await fetch(ekieOrigin + '/api/payments/public-status/' + encodeURIComponent(id || ''), {cache:'no-store'});
+        const { payment } = await res.json();
+        if (!active) return;
+        if (id && payment?.feature_type === 'marketplace' && payment.status === 'SUCCESS' && payment.linked) {
+          setConfirmed({id, ref: payment.merchant_transaction_id});
+          return;
+        }
+      } catch { /* Allow the webhook time to arrive. */ }
+      if (!active) return;
+      if (++tries >= 10) setDelayed(true);
+      else timer = setTimeout(check, 2500);
+    };
+    if (id) check(); else setDelayed(true);
+    return () => { active = false; clearTimeout(timer); };
+  }, [id]);
+  if (!id || confirmed?.id !== id) return <><Nav /><main className="max-w-lg mx-auto pt-32 px-6 text-green">
+    <h1 className="font-bold text-2xl">{lang === 'fr' ? 'Vérification du paiement' : 'Checking payment'}</h1>
+    <p className="mt-3">{lang === 'fr' ? 'Ne payez pas à nouveau pendant la vérification.' : 'Please don’t pay again while we check your order.'}</p>
+    {delayed && <p className="mt-3">{lang === 'fr' ? 'Confirmation indisponible. Contactez Ékié.' : 'Confirmation is unavailable. Contact Ékié support.'}</p>}
+  </main></>;
 
   return (
     <>
