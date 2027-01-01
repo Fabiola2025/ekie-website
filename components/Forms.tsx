@@ -334,7 +334,7 @@ export function SchoolForm() {
 // then we follow up by email to collect the KYB documents and set up
 // the Flutterwave sub-account that routes each payment direct-to-hospital.
 export function HospitalForm() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [form, setForm] = useState({
     hospitalName: '', contactName: '', role: '', location: '',
     email: '', phone: '', hospitalType: '', services: '', description: '',
@@ -348,13 +348,14 @@ export function HospitalForm() {
       return;
     }
     setSubmitting(true);
-    await submitToFormsubmit({
+    const delivered=await submitToFormsubmit({
       subject: `New Ékié Hospital Application: ${form.hospitalName}`,
       ...form,
       _autoresponse:
         "Thank you for your interest in bringing Ékié to your facility. We've received your application and will be in touch soon.\n\nWith care,\nThe Ékié Team\nYour world, cared for.\nhttps://myekie.com",
     });
     setSubmitting(false);
+    if(!delivered){alert(lang==='fr'?'Envoi impossible. Réessayez.':'Unable to send. Please try again.');return;}
     setDone(true);
     setForm({
       hospitalName: '', contactName: '', role: '', location: '',
@@ -370,6 +371,10 @@ export function HospitalForm() {
         <h3 className="font-display text-2xl text-green font-bold">{t.hospital.heading}</h3>
       </div>
       <p className="text-muted text-sm mb-6">{t.hospital.sub}</p>
+      <aside className="rounded-2xl bg-[#f3f6ed] p-4 mb-5 text-sm text-[#113e32]">
+        <strong>{lang==='fr'?'Hôpitaux et pharmacies':'Hospitals and pharmacies'}</strong>
+        <p className="mt-2">{lang==='fr'?'Pour inscrire un site, ouvrez Ékié → Santé et famille → Inscription. Ce formulaire sert aux demandes de contact. Aucun renseignement sur un patient, aucune ordonnance.':'To register a branch, open Ékié → Health & family → Apply. This form is for enquiries only. Leave out patient details and prescriptions.'}</p>
+      </aside>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <input

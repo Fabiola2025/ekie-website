@@ -54,6 +54,7 @@ import { payCopy } from '@/lib/pay-i18n';
 import CountryPicker from '@/components/CountryPicker';
 import FeeBreakdownCard from '@/components/FeeBreakdownCard';
 import { useCountry } from '@/lib/useCountry';
+import { API_BASE } from '@/lib/api-origin';
 import { computeFeesSync, fetchRateForCountry, type FeeBreakdown } from '@/lib/pay-fees';
 import type { FxRate } from '@/lib/fx';
 
@@ -169,7 +170,7 @@ export default function StudentPayPage() {
   };
 
   // ── Derived: total selected + fee math ──
-  const totals = useMemo(() => {
+  const estimate = useMemo(() => {
     const schoolAmount = feeBreakdown
       .filter((f) => f.isSelected)
       .reduce((s, f) => s + amountForFee(f.id, f.owing), 0);
@@ -179,6 +180,27 @@ export default function StudentPayPage() {
     // in ekie-app. If rates change there, update here too.
     return computeFeesSync(schoolAmount, country, fxRate);
   }, [feeBreakdown, customAmounts, country, fxRate]);
+
+  const [cardPrice,setCardPrice]=useState<{key:string;fee:number}|null>(null);
+  const principal=estimate.schoolReceivesXaf;
+  const priceKey=country.code+'-'+principal;
+  useEffect(()=>{
+    setCardPrice(null);
+    if(country.code==='CM'||!principal)return;
+    const controller=new AbortController();
+    const timer=setTimeout(async()=>{
+      try{
+        const res=await fetch(API_BASE+'/api/payments/school-card-quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:principal}),signal:controller.signal});
+        if(!res.ok)return;
+        const q=await res.json();
+        if(!controller.signal.aborted&&Number.isSafeInteger(q.processor)&&q.processor>0&&q.total===principal+estimate.ekieFeeXaf+q.processor)
+          setCardPrice({key:priceKey,fee:q.processor});
+      }catch{/* Keep checkout disabled until we have a server quote. */}
+    },400);
+    return ()=>{clearTimeout(timer);controller.abort()};
+  },[priceKey,principal,country.code,estimate.ekieFeeXaf]);
+  const priced=country.code==='CM'||cardPrice?.key===priceKey;
+  const totals=computeFeesSync(principal,country,fxRate,cardPrice?.key===priceKey?cardPrice.fee:undefined);
 
   // ── Edit handlers ──
   const startEdit = (feeId: string, currentOwing: number) => {
@@ -267,6 +289,7 @@ export default function StudentPayPage() {
   // ── Submit ──
   const handlePay = async (e: React.FormEvent) => {
     e.preventDefault();
+    if(!priced)return;
     setSubmitError('');
 
     if (selected.size === 0) {
@@ -544,7 +567,7 @@ export default function StudentPayPage() {
 
               {/* Payment breakdown card — currency-aware based on payer country */}
               {selected.size > 0 && totals && (
-                <FeeBreakdownCard breakdown={totals} />
+                priced ? <FeeBreakdownCard breakdown={totals} /> : <p role="status">{lang==='fr'?'Tarif carte en attente. Si le délai persiste, réessayez.':'Waiting for card pricing. Please retry if unavailable.'}</p>
               )}
 
               {/* Payer form */}
@@ -618,7 +641,7 @@ export default function StudentPayPage() {
                 {/* Pay button */}
                 <button
                   type="submit"
-                  disabled={submitting || selected.size === 0}
+                  disabled={submitting || !priced || selected.size === 0}
                   className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-green text-white rounded-xl font-semibold hover:bg-green-2 disabled:bg-muted/30 disabled:cursor-not-allowed transition-colors text-base"
                 >
                   {submitting ? (
@@ -629,7 +652,7 @@ export default function StudentPayPage() {
                   ) : (
                     <>
                       {c.student.payNow}
-                      {selected.size > 0 && <span>· {formatXAF(totals.totalXaf)}</span>}
+                      {priced && selected.size > 0 && <span>· {formatXAF(totals.totalXaf)}</span>}
                     </>
                   )}
                 </button>

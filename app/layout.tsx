@@ -10,7 +10,7 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 export const metadata: Metadata = {
   title: 'Ékié | Trust infrastructure for African families',
   description: 'Ékié lets diaspora families pay directly for what matters — school fees, foodstuffs, medical care, construction, everyday support — to verified vendors in Cameroon. With receipts. With QR pickup. Launching September 2026.',
-  keywords: ['Ékié', 'Cameroon', 'diaspora', 'Akao', 'purpose-locked payments', 'family support', 'remittance', 'trust infrastructure', 'verified vendors', 'school fees', 'construction materials', 'foodstuffs'],
+  keywords: ['Ékié', 'Cameroon', 'diaspora', 'Care Circles', 'purpose-locked payments', 'family support', 'trust infrastructure', 'verified vendors', 'school fees', 'construction materials', 'foodstuffs'],
   openGraph: {
     title: 'Ékié — Trust infrastructure for African families',
     description: 'Send outcomes, not just cash. Purpose-locked family support across Cameroon.',

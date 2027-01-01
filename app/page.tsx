@@ -14,8 +14,7 @@ export default function HomePage() {
   { id: 'marketplace', emoji: '🛒', title: t.services.marketplace.title, sub: t.services.marketplace.sub, color: 'bg-coral', accent: 'text-[#C2410C]', badge: t.services.badges.launchingSep, badgeType: 'launch' },
   { id: 'skip-the-queue', emoji: '⚡', title: t.services.skipTheQueue.title, sub: t.services.skipTheQueue.sub, color: 'bg-[#FFE8D6]', accent: 'text-[#B45309]', badge: t.services.badges.launchingSep, badgeType: 'launch' },
   { id: 'bookings', emoji: '📅', title: t.services.bookings.title, sub: t.services.bookings.sub, color: 'bg-[#F1ECFF]', accent: 'text-[#6D28D9]', badge: t.services.badges.launchingSep, badgeType: 'launch' },
-  { id: 'akao', emoji: '💚', title: t.services.akao.title, sub: t.services.akao.sub, color: 'bg-mint', accent: 'text-green', badge: t.services.badges.comingNov, badgeType: 'soon' },
-  { id: 'care-circles', emoji: '🫂', title: 'Care Circles', sub: 'Share the care — pay together for the people you love', color: 'bg-mint', accent: 'text-green', badge: t.services.badges.comingNov, badgeType: 'soon' },
+  { id: 'care-circles', emoji: '🫂', title: 'Care Circles', sub: 'Take turns covering family expenses each month', color: 'bg-mint', accent: 'text-green', badge: t.services.badges.comingNov, badgeType: 'soon' },
 ];
 
   const businessCards = [
@@ -95,7 +94,7 @@ export default function HomePage() {
               {/* DESKTOP: phone surrounded by floating cards */}
               <div className="hidden lg:flex relative items-center justify-center">
                 <div className="absolute left-0 top-8 z-10 space-y-3 -translate-x-2">
-                  <FloatCard emoji="💚" title={t.services.akao.title} sub="Contribute daily — every franc tracked" delay="0s" iconBg="bg-mint" />
+                  <FloatCard emoji="💚" title="Care Circles" sub="Take turns covering family expenses" delay="0s" iconBg="bg-mint" />
                   <FloatCard emoji="⚡" title={t.services.skipTheQueue.title} sub="Pre-order, skip the line, grab & go" delay="0.75s" iconBg="bg-[#FFE8D6]" />
                   <FloatCard emoji="📅" title={t.services.bookings.title} sub="Salons, restaurants, wedding services" delay="1s" iconBg="bg-[#F1ECFF]" />
                 </div>
@@ -118,7 +117,7 @@ export default function HomePage() {
             <MobileFeatureCard emoji="🎓" title={t.services.schoolFees.title} sub="Direct to school" iconBg="bg-[#FEF3D7]" />
             <MobileFeatureCard emoji="⚡" title={t.services.skipTheQueue.title} sub="Grab & go, no queue" iconBg="bg-[#FFE8D6]" />
             <MobileFeatureCard emoji="📅" title={t.services.bookings.title} sub="Salons, tables, weddings" iconBg="bg-[#F1ECFF]" />
-            <MobileFeatureCard emoji="💚" title={t.services.akao.title} sub="Contribute daily" iconBg="bg-mint" />
+            <MobileFeatureCard emoji="💚" title="Care Circles" sub="Take turns covering family expenses" iconBg="bg-mint" />
             <MobileFeatureCard emoji="🛍" title={t.services.marketplace.title} sub="QR pickup" iconBg="bg-coral" />
           </div>
 

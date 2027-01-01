@@ -117,3 +117,9 @@ textarea.input-base { resize: vertical; min-height: 110px; font-family: inherit;
   [aria-label="Cookie consent"] button{min-height:44px;padding:7px;font-size:13px}
   .ek-catalog{padding-bottom:36px}
 }
+
+/* Keep long cookie names and processor details readable on small phones. */
+.prose-content :is(td, th, code, a) { overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .prose-content table { display: block; overflow-x: auto; max-width: 100%; }
+}

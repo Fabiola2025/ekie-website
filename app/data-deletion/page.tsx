@@ -49,7 +49,6 @@ export default function DataDeletionPage() {
       <p>Please note that account deletion is permanent and cannot be undone. Once deleted:</p>
       <ul>
         <li>You will lose access to your transaction history and receipts</li>
-        <li>Any pending Akao contributions should be withdrawn beforehand</li>
         <li>Any active Care Circles you created will be transferred to another member or dissolved</li>
         <li>If you re-register later, it will be as a new account; previous data cannot be restored</li>
       </ul>
@@ -104,7 +103,6 @@ export default function DataDeletionPage() {
       <p>Veuillez noter que la suppression du compte est permanente et ne peut pas être annulée. Une fois supprimé :</p>
       <ul>
         <li>Vous perdrez l&apos;accès à votre historique de transactions et à vos reçus</li>
-        <li>Toute contribution Akao en attente doit être retirée au préalable</li>
         <li>Tout Cercle de Soin actif que vous avez créé sera transféré à un autre membre ou dissous</li>
         <li>Si vous vous inscrivez à nouveau plus tard, ce sera un nouveau compte ; les données précédentes ne peuvent pas être restaurées</li>
       </ul>

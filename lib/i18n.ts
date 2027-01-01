@@ -15,7 +15,7 @@ export const translations = {
       eyebrow: '✨ Trust infrastructure for African families',
       title: 'Send outcomes,',
       titleAccent: 'not just cash.',
-      copy: 'Ékié is trust infrastructure. Every feature we build is one more way for a diaspora daughter to know her money arrived and served its actual purpose — one more way for a Cameroon vendor to know their customer will pay — one more way for a family to trust the systems that connect them. School fees, bookings, quick pickups, contributions, marketplace goods. With receipts. With QR pickup. With verified vendors. With trust built in.',
+      copy: 'Pay school fees, pre-order from local shops and plan family expenses together. Whether you’re in Cameroon or abroad, see what you’re paying for and keep your receipts in one place.',
       ctaPrimary: 'Download Ékié',
       ctaSecondary: 'Read our story',
       trustCopy: 'For every family with people abroad, and every one who never left.',
@@ -30,21 +30,17 @@ export const translations = {
     },
     features: {
       secure: { title: 'Verified vendors', sub: 'Every shop, every receipt' },
-      community: { title: 'Escrow-secured', sub: 'Held safely until pickup' },
+      community: { title: 'Pickup code', sub: 'Check items before sharing' },
       fast: { title: 'QR pickup', sub: 'Just walk in and collect' },
-      allinone: { title: 'All in one', sub: 'Family support, Akao, bookings' },
+      allinone: { title: 'All in one', sub: 'Family expenses and bookings' },
       cameroon: { title: 'Cameroon first', sub: 'Built by us, for us' },
     },
     services: {
       heading: 'What Ékié does',
       sub: 'One platform. Every kind of support you send home — with receipts.',
-      akao: {
-        title: 'Akao',
-        sub: 'Your daily Akao — from your phone. No cash-in-hand. No missing agents. No fake stories. Every franc tracked. Available for use within Cameroon only. Basic verification required (source-of-funds declaration, Cameroon financial regulation compliance).',
-      },
       marketplace: {
         title: 'Ékié Marketplace',
-        sub: 'Send exact items to your family — foodstuffs, construction, pharmacy, baby supplies — from verified shops in Cameroon. Your family walks in with a QR code and picks up.',
+        sub: 'Send exact items to your family — foodstuffs, construction, baby supplies — from verified shops in Cameroon. Your family walks in with a QR code and picks up.',
       },
       skipTheQueue: {
         title: 'Skip the Queue',
@@ -140,7 +136,7 @@ export const translations = {
       },
       step3: {
         title: 'Pay a verified vendor',
-        sub: 'Funds are held safely in escrow by our licensed payment partner and released to the vendor only when your family picks up. If pickup doesn\'t happen, you get refunded. Ékié never touches your money.',
+        sub: 'Review your order, fees and pickup details before paying. Check the refund policy for cancellation conditions.',
       },
       step4: {
         title: 'Your family picks up',
@@ -278,7 +274,6 @@ export const translations = {
       rights: 'All rights reserved.',
       product: 'Product',
       productLinks: {
-        akao: 'Akao',
         marketplace: 'Marketplace',
         skipTheQueue: 'Skip the Queue',
         bookings: 'Bookings',
@@ -370,7 +365,7 @@ export const translations = {
       section4Category4Title: 'For medical support',
       section4Category4Body: 'The money goes directly to the pharmacy, the hospital, the clinic. With proof of what was actually bought and administered. You send outcomes, not cash.',
       section4Category5Title: 'For everyday support at home',
-      section4Category5Body: 'Ékié also serves the Cameroonian who never left. Contribute daily through Akao — no cash-in-hand, no missing agents. Reserve your table at your favorite restaurant. Skip the queue at your neighborhood bakery. Pay school fees without spending your morning at the bank. All with receipts. All with trust built in.',
+      section4Category5Body: 'Ékié also serves the Cameroonian who never left. Reserve your table at your favorite restaurant. Skip the queue at your neighborhood bakery. Pay school fees without spending your morning at the bank. All with receipts. All with trust built in.',
       section4Body3: 'Because the trust problem does not need a border to exist. It exists in every transaction where someone is spending money and someone else is receiving it. Ékié is here for all of that.',
 
       section4_5Title: 'Akao — the trust that keeps breaking.',
@@ -445,7 +440,7 @@ export const translations = {
       eyebrow: '✨ Infrastructure de confiance pour les familles africaines',
       title: 'Envoyez des résultats,',
       titleAccent: 'pas seulement de l\'argent.',
-      copy: 'Ékié est une infrastructure de confiance. Chaque fonctionnalité que nous construisons est une façon de plus pour une fille de la diaspora de savoir que son argent est arrivé et a rempli son but réel — une façon de plus pour un commerçant camerounais de savoir que son client paiera — une façon de plus pour une famille de faire confiance aux systèmes qui les relient. Frais de scolarité, réservations, retraits rapides, contributions, biens du marché. Avec des reçus. Avec un QR pour retrait. Avec des commerçants vérifiés. Avec la confiance intégrée.',
+      copy: 'Réglez les frais scolaires, commandez auprès des commerces locaux et organisez les dépenses en famille. Au Cameroun ou à l’étranger, vérifiez les détails avant de payer et retrouvez vos reçus au même endroit.',
       ctaPrimary: 'Télécharger Ékié',
       ctaSecondary: 'Notre histoire',
       trustCopy: 'Pour chaque famille avec des proches à l\'étranger, et chacune qui n\'est jamais partie.',
@@ -460,21 +455,17 @@ export const translations = {
     },
     features: {
       secure: { title: 'Commerçants vérifiés', sub: 'Chaque boutique, chaque reçu' },
-      community: { title: 'Sécurisé par séquestre', sub: 'Retenu jusqu\'au retrait' },
+      community: { title: 'Code de retrait', sub: 'Vérifiez les articles avant de le donner' },
       fast: { title: 'Retrait par QR', sub: 'Entrez et récupérez' },
-      allinone: { title: 'Tout-en-un', sub: 'Soutien familial, Akao, réservations' },
+      allinone: { title: 'Tout-en-un', sub: 'Dépenses familiales et réservations' },
       cameroon: { title: 'Cameroun d\'abord', sub: 'Fait par nous, pour nous' },
     },
     services: {
       heading: 'Ce que fait Ékié',
       sub: 'Une plateforme. Chaque type de soutien envoyé au pays — avec des reçus.',
-      akao: {
-        title: 'Akao',
-        sub: 'Votre Akao quotidien — depuis votre téléphone. Pas de cash-en-main. Pas d\'agent qui disparaît. Pas de fausses histoires. Chaque franc tracé. Disponible pour utilisation au Cameroun uniquement. Vérification de base requise (déclaration de source de fonds, conformité à la réglementation financière camerounaise).',
-      },
       marketplace: {
         title: 'Marché Ékié',
-        sub: 'Envoyez les articles exacts à votre famille — provisions, construction, pharmacie, articles bébé — chez des commerçants vérifiés au Cameroun. Votre famille récupère avec un QR code.',
+        sub: 'Envoyez les articles exacts à votre famille — provisions, construction, articles bébé — chez des commerçants vérifiés au Cameroun. Votre famille récupère avec un QR code.',
       },
       skipTheQueue: {
         title: 'Skip the Queue',
@@ -570,7 +561,7 @@ export const translations = {
       },
       step3: {
         title: 'Payez un commerçant vérifié',
-        sub: 'Les fonds sont conservés en séquestre par notre partenaire de paiement agréé et versés au commerçant uniquement lorsque votre famille récupère. Si le retrait n\'a pas lieu, vous êtes remboursé. Ékié ne touche jamais à votre argent.',
+        sub: 'Vérifiez la commande, les frais et le retrait avant de payer. Consultez les conditions d’annulation dans la politique de remboursement.',
       },
       step4: {
         title: 'Votre famille récupère',
@@ -708,7 +699,6 @@ export const translations = {
       rights: 'Tous droits réservés.',
       product: 'Produit',
       productLinks: {
-        akao: 'Akao',
         marketplace: 'Marché',
         skipTheQueue: 'Skip the Queue',
         bookings: 'Réservations',
@@ -800,7 +790,7 @@ export const translations = {
       section4Category4Title: 'Pour le soutien médical',
       section4Category4Body: 'L\'argent va directement à la pharmacie, à l\'hôpital, à la clinique. Avec preuve de ce qui a été réellement acheté et administré. Vous envoyez des résultats, pas de l\'argent.',
       section4Category5Title: 'Pour le soutien quotidien au pays',
-      section4Category5Body: 'Ékié sert aussi le Camerounais qui n\'est jamais parti. Faites votre Akao quotidien depuis votre téléphone — pas de cash-en-main, pas d\'agent qui disparaît. Réservez votre table dans votre restaurant préféré. Skip the Queue à votre boulangerie de quartier. Payez les frais de scolarité sans passer la matinée à la banque. Tout avec des reçus. Tout avec la confiance intégrée.',
+      section4Category5Body: 'Ékié sert aussi le Camerounais qui n\'est jamais parti. Réservez votre table dans votre restaurant préféré. Skip the Queue à votre boulangerie de quartier. Payez les frais de scolarité sans passer la matinée à la banque. Tout avec des reçus. Tout avec la confiance intégrée.',
       section4Body3: 'Parce que le problème de confiance n\'a pas besoin de frontière pour exister. Il existe dans chaque transaction où quelqu\'un dépense de l\'argent et quelqu\'un d\'autre reçoit. Ékié est là pour tout cela.',
 
       section4_5Title: 'Akao — la confiance qui ne cesse de se briser.',

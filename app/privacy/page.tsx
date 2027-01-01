@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         <li>Government-issued ID (national ID, passport, residence permit)</li>
         <li>Address proof</li>
         <li>For vendors: business registration document, bank or MoMo payout account details, representative&apos;s ID</li>
-        <li>Verification is run by our licensed KYC partners: <strong>Akao</strong> (identity) and the payment processors for payer verification.</li>
+        <li>We may verify your identity and payment providers may perform additional payer checks.</li>
       </ul>
       <p><strong>Transaction data</strong> (generated as you use the platform):</p>
       <ul>
@@ -74,7 +74,6 @@ export default function PrivacyPage() {
           <tr><td><strong>CinetPay</strong></td><td>Payer phone, amount, vendor payout details</td><td>Processing local MoMo payments and vendor payouts</td></tr>
           <tr><td><strong>Africa&apos;s Talking</strong></td><td>Recipient phone, SMS text</td><td>Sending SMS confirmations and OTPs</td></tr>
           <tr><td><strong>AWS SES / Sendgrid</strong></td><td>Recipient email, email body</td><td>Sending transactional emails</td></tr>
-          <tr><td><strong>Akao</strong></td><td>ID photo, name, date of birth</td><td>Identity verification</td></tr>
           <tr><td><strong>AWS (eu-west-1)</strong></td><td>All data — stored in the AWS Ireland region</td><td>Hosting and database</td></tr>
           <tr><td><strong>Partner schools / vendors</strong></td><td>Only what they need (student name, order content, pickup person&apos;s name/phone)</td><td>Service delivery</td></tr>
         </tbody>
@@ -82,7 +81,7 @@ export default function PrivacyPage() {
       <p>We may also disclose data where we are legally required to do so — to a regulator, a court, or law-enforcement authority acting under proper authority.</p>
 
       <h2>5. International transfers</h2>
-      <p>Our primary processing happens on AWS in the <strong>EU (Ireland) region (eu-west-1)</strong>. Some partners process data outside Cameroon (Flutterwave in Nigeria, dLocal in Uruguay, Akao in France, Africa&apos;s Talking in Kenya). Each of these transfers is covered by the partner&apos;s own data protection obligations and by the contract between us and that partner.</p>
+      <p>Our primary processing happens on AWS in the <strong>EU (Ireland) region (eu-west-1)</strong>. Some partners process data outside Cameroon (Flutterwave in Nigeria, dLocal in Uruguay, Africa&apos;s Talking in Kenya). Each of these transfers is covered by the partner&apos;s own data protection obligations and by the contract between us and that partner.</p>
 
       <h2>6. How long we keep it</h2>
       <ul>
@@ -161,7 +160,7 @@ export default function PrivacyPage() {
         <li>Pièce d&apos;identité officielle (CNI, passeport, titre de séjour)</li>
         <li>Justificatif de domicile</li>
         <li>Pour les vendeurs&nbsp;: document d&apos;immatriculation, coordonnées bancaires ou MoMo pour les versements, pièce d&apos;identité du·de la représentant·e</li>
-        <li>La vérification est effectuée par nos partenaires KYC agréés&nbsp;: <strong>Akao</strong> (identité) et les processeurs de paiement pour la vérification payeur.</li>
+        <li>Nous pouvons vérifier votre identité. Les prestataires de paiement peuvent également vérifier celle du payeur.</li>
       </ul>
       <p><strong>Données de transaction</strong> (générées lors de votre utilisation)&nbsp;:</p>
       <ul>
@@ -205,7 +204,6 @@ export default function PrivacyPage() {
           <tr><td><strong>CinetPay</strong></td><td>Téléphone du payeur, montant, coordonnées de versement vendeur</td><td>Traitement des paiements MoMo locaux et versements aux vendeurs</td></tr>
           <tr><td><strong>Africa&apos;s Talking</strong></td><td>Téléphone destinataire, texte du SMS</td><td>Envoi des confirmations SMS et OTP</td></tr>
           <tr><td><strong>AWS SES / Sendgrid</strong></td><td>E-mail destinataire, corps de l&apos;e-mail</td><td>Envoi des e-mails transactionnels</td></tr>
-          <tr><td><strong>Akao</strong></td><td>Photo d&apos;identité, nom, date de naissance</td><td>Vérification d&apos;identité</td></tr>
           <tr><td><strong>AWS (eu-west-1)</strong></td><td>L&apos;ensemble des données — stockées dans la région AWS Irlande</td><td>Hébergement et base de données</td></tr>
           <tr><td><strong>Écoles / vendeurs partenaires</strong></td><td>Uniquement ce dont ils ont besoin (nom de l&apos;élève, contenu de la commande, nom/téléphone de la personne qui retire)</td><td>Prestation du service</td></tr>
         </tbody>
@@ -213,7 +211,7 @@ export default function PrivacyPage() {
       <p>Nous pouvons également divulguer vos données lorsque la loi nous y oblige — à un régulateur, un tribunal ou une autorité répressive agissant dans le cadre de ses prérogatives.</p>
 
       <h2>5. Transferts internationaux</h2>
-      <p>Notre traitement principal se fait sur AWS en <strong>région UE (Irlande) (eu-west-1)</strong>. Certains partenaires traitent des données hors Cameroun (Flutterwave au Nigeria, dLocal en Uruguay, Akao en France, Africa&apos;s Talking au Kenya). Chacun de ces transferts est couvert par les obligations propres de protection des données du partenaire et par le contrat conclu entre nous.</p>
+      <p>Notre traitement principal se fait sur AWS en <strong>région UE (Irlande) (eu-west-1)</strong>. Certains partenaires traitent des données hors Cameroun (Flutterwave au Nigeria, dLocal en Uruguay, Africa&apos;s Talking au Kenya). Chacun de ces transferts est couvert par les obligations propres de protection des données du partenaire et par le contrat conclu entre nous.</p>
 
       <h2>6. Durées de conservation</h2>
       <ul>

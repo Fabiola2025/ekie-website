@@ -23,7 +23,6 @@ export default function Footer() {
           <div>
             <h4 className="text-gold font-bold text-sm uppercase tracking-wider mb-4">{t.footer.product}</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/#akao" className="hover:text-gold transition-colors">{t.footer.productLinks.akao}</Link></li>
               <li><Link href="/#marketplace" className="hover:text-gold transition-colors">{t.footer.productLinks.marketplace}</Link></li>
               <li><Link href="/#skip-the-queue" className="hover:text-gold transition-colors">{t.footer.productLinks.skipTheQueue}</Link></li>
               <li><Link href="/#bookings" className="hover:text-gold transition-colors">{t.footer.productLinks.bookings}</Link></li>

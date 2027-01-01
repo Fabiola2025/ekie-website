@@ -81,7 +81,8 @@ export async function fetchRateForCountry(country: CountryInfo): Promise<FxRate 
 export function computeFeesSync(
   schoolReceivesXaf: number,
   country: CountryInfo,
-  rate: FxRate | null
+  rate: FxRate | null,
+  quotedFee?: number
 ): FeeBreakdown {
   const method = paymentMethodForCountry(country);
   const ekieFeeXaf = Math.round(schoolReceivesXaf * (method === 'momo' ? EKIE_FEE_RATE : 0.04));
@@ -106,7 +107,7 @@ export function computeFeesSync(
   }
 
   // Diaspora path: card via Flutterwave.
-  const cardFeeXaf = Math.round(schoolReceivesXaf * CARD_FEE_RATE);
+  const cardFeeXaf = quotedFee ?? Math.round(schoolReceivesXaf * CARD_FEE_RATE);
   const totalXaf = schoolReceivesXaf + ekieFeeXaf + cardFeeXaf;
   const currency = country.currency;
   const isSupported = (SUPPORTED_DISPLAY_CURRENCIES as readonly string[]).includes(currency);

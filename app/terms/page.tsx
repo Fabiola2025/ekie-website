@@ -40,7 +40,7 @@ export default function TermsPage() {
       <h2>5. Your account</h2>
       <p>You create an account by giving us your full name, phone number, email address, and a PIN. You confirm that the information you give is true, current, and complete, and you agree to keep it up to date.</p>
       <p>You are responsible for keeping your PIN and any device sign-in secret. Tell us immediately at <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a> if you believe someone else is using your account.</p>
-      <p>We may require additional verification (&ldquo;KYC&rdquo;) before enabling certain services, in particular higher-value payments, international transfers, or vendor payouts. KYC checks are carried out directly by us or by our licensed partners (Flutterwave, CinetPay, Africa&apos;s Talking, Akao). You agree to provide the documents and information reasonably requested.</p>
+      <p>We may require additional verification (&ldquo;KYC&rdquo;) before enabling certain services, in particular higher-value payments, international transfers, or vendor payouts. Ékié or its payment providers may perform identity checks. You agree to provide the documents and information reasonably requested.</p>
 
       <h2>6. Payments, fees, and settlement</h2>
       <p>Payments on Ékié are collected by one of two licensed payment service providers:</p>
@@ -171,7 +171,7 @@ export default function TermsPage() {
       <h2>5. Votre compte</h2>
       <p>Vous créez un compte en nous fournissant votre nom complet, votre numéro de téléphone, votre adresse e-mail et un code PIN. Vous confirmez que les informations fournies sont exactes, actuelles et complètes, et vous vous engagez à les tenir à jour.</p>
       <p>Vous êtes responsable de la confidentialité de votre PIN et de vos sessions sur vos appareils. Signalez-nous immédiatement à <a href="mailto:security@myekie.com" className="text-green font-medium">security@myekie.com</a> tout usage non autorisé suspecté de votre compte.</p>
-      <p>Nous pouvons exiger une vérification supplémentaire («&nbsp;KYC&nbsp;») avant d&apos;activer certains services, notamment les paiements de valeur élevée, les transferts internationaux ou les versements aux vendeurs. Les vérifications KYC sont effectuées directement par nous ou par nos partenaires agréés (Flutterwave, CinetPay, Africa&apos;s Talking, Akao). Vous vous engagez à fournir les documents et informations raisonnablement demandés.</p>
+      <p>Nous pouvons exiger une vérification supplémentaire («&nbsp;KYC&nbsp;») avant d&apos;activer certains services, notamment les paiements de valeur élevée, les transferts internationaux ou les versements aux vendeurs. Ékié ou ses prestataires de paiement peuvent vérifier votre identité. Vous vous engagez à fournir les documents et informations raisonnablement demandés.</p>
 
       <h2>6. Paiements, frais et règlement</h2>
       <p>Les paiements sur Ékié sont collectés par l&apos;un de nos deux prestataires de services de paiement agréés&nbsp;:</p>
