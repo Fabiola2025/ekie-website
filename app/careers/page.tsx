@@ -53,6 +53,7 @@ const ROLES = [
       'Create TikTok and Facebook content in English and French, tuned for diaspora and Cameroon-based audiences',
       'Build a referral and advocacy flywheel — our users are our best growth channel',
       'Partner with hometown associations and diaspora groups across North America and Europe',
+      'Coach the vendor outreach team and review new applications and follow-ups with them',
       'Own our launch, product, and story moments',
     ],
     youBring: [
@@ -68,6 +69,28 @@ const ROLES = [
       'Smartphone with a capable camera (short-form video is a core deliverable)',
       'Quiet workspace for recordings and community calls',
     ],
+  },
+  {
+    title: 'Vendor Outreach Associate',
+    location: 'Remote · Cameroon',
+    type: 'Multiple openings',
+    reportsTo: 'Marketing & Community Lead',
+    tagline: 'Help local businesses reach families at home and abroad.',
+    description:
+      'You’ll introduce Ékié to shop owners and service providers across Cameroon. Working from your laptop, you’ll guide each interested business from the first conversation through its application and, once approved, its first listing.',
+    responsibilities: [
+      'Find and contact local businesses, from neighbourhood bakeries to supermarkets and building suppliers',
+      'Show owners how to list products or services and manage orders',
+      'Help applicants use the official submission form and refer verification questions to the review team',
+      'Track follow-ups and report new vendors, pending applications and recurring questions to the Marketing & Community Lead',
+    ],
+    youBring: [
+      'Confidence starting conversations with business owners in French and English',
+      'Knowledge of local businesses and the needs of their customers',
+      'A habit of keeping accurate records and following up when promised',
+    ],
+    setup: ['A reliable laptop and internet connection', 'A quiet place for calls and online demonstrations'],
+    french: 'Chargé(e) de prospection commerciale · Plusieurs postes à distance au Cameroun. Vous contactez des commerçants et des prestataires, leur présentez Ékié et les accompagnez dans leur candidature puis, après validation, dans la publication de leur première offre. Vous assurez le suivi des contacts sur votre ordinateur portable et rendez compte des nouvelles inscriptions et des difficultés rencontrées au responsable marketing et communauté. Vous connaissez le commerce local, communiquez en français et en anglais et disposez d’une connexion fiable et d’un espace calme pour vos appels.',
   },
   {
     title: 'Customer Care Associate',
@@ -127,9 +150,7 @@ export default function CareersPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#F7F6F1]/80">
             Ékié exists so a mother in Houston can send school fees to her son
-            in Yaoundé with a receipt in her hand. We are hiring a small,
-            senior founding team to launch this with us — in Cameroon, with a
-            view across the continent.
+            in Yaoundé with a receipt in her hand. We’re hiring people who can help families and local businesses use Ékié across Cameroon.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4 text-sm text-[#F7F6F1]/70">
             <span className="rounded-full bg-white/10 px-4 py-1.5">
@@ -149,7 +170,7 @@ export default function CareersPage() {
             Open roles
           </h2>
           <span className="text-sm text-[#0D3B2E]/60">
-            {ROLES.length} positions
+            {ROLES.length} roles
           </span>
         </div>
 
@@ -229,6 +250,13 @@ export default function CareersPage() {
                   </ul>
                 </div>
               )}
+              {role.french && (
+                <details lang="fr" className="mt-6 rounded-xl bg-[#F7F6F1] p-5 text-sm leading-relaxed">
+                  <summary className="cursor-pointer font-semibold">Lire la fiche de poste en français</summary>
+                  <p className="mt-3">{role.french}</p>
+                  <a className="mt-3 inline-block font-semibold underline" href={`mailto:careers@myekie.com?subject=${subject}%20—%20${encodeURIComponent(role.title)}`}>Postuler</a>
+                </details>
+              )}
             </article>
           ))}
         </div>
@@ -246,19 +274,19 @@ export default function CareersPage() {
                   'You build a product your own family would use. Every feature is in service of outcomes a mother in diaspora can actually feel.',
               },
               {
-                title: 'Founding team equity',
+                title: 'Early involvement',
                 body:
                   'You are joining a founding team, not a function. Your work shapes how Ékié exists in the market and how it feels to use.',
               },
               {
-                title: 'Competitive pay',
+                title: 'Local connections',
                 body:
-                  'Compensation benchmarked to Cameroonian and regional fintech standards, with room to grow as the company grows.',
+                  'Learn how schools, shops and service providers work across Cameroon and share what you learn with the team.',
               },
               {
                 title: 'A clear voice',
                 body:
-                  'Small team, direct line to the CEO, no layers between your idea and the product. We hire senior for a reason.',
+                  'Bring feedback from families and business owners to the people who design and build Ékié.',
               },
             ].map((p) => (
               <div key={p.title}>

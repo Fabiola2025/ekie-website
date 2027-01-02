@@ -56,7 +56,7 @@ export default function FeeBreakdownCard({ breakdown }: Props) {
         </div>
 
         <div className="flex justify-between text-sm">
-          <span className="text-muted">{c.student.ekieFee} ({breakdown.method === 'momo' ? '1.5%' : '4%'})</span>
+          <span className="text-muted">{c.student.ekieFee} ({breakdown.method === 'momo' ? '1.5%' : '3.5%'})</span>
           <span className="text-muted">{formatCurrency(breakdown.ekieFeeXaf, 'XAF')}</span>
         </div>
 
@@ -125,7 +125,7 @@ export default function FeeBreakdownCard({ breakdown }: Props) {
         </div>
 
         <div className="flex justify-between text-sm">
-          <span className="text-muted">{c.student.ekieFee} ({breakdown.method === 'momo' ? '1.5%' : '4%'})</span>
+          <span className="text-muted">{c.student.ekieFee} ({breakdown.method === 'momo' ? '1.5%' : '3.5%'})</span>
           <span className="text-muted">{formatCurrency(breakdown.ekieFeeXaf, 'XAF')}</span>
         </div>
 

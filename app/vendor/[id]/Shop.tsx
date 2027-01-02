@@ -120,7 +120,7 @@ export default function Shop({products,id,fr,open}:{products:Product[];id:string
    if(step!=='review'||loading)return;
    let live=true;quote(null);warn('');
    fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:key})
-    .then(r=>r.json()).then(d=>{if(live){if(d.quote)quote({...d.quote,key});else warn(d.message||'Check order')}})
+    .then(r=>r.json()).then(d=>{if(live){if(d.quote)quote({...d.quote,key});else warn(d.code==='MARKET_REVIEW'?t('Marketplace checkout is paused. You have not been charged.','Le paiement est suspendu. Aucun débit.'):d.message||'Check order')}})
     .catch(()=>{if(live)warn(t('Could not load fees.','Frais indisponibles.'))});
    return ()=>{live=false};
  },[step,key,loading,retry]);
@@ -227,6 +227,7 @@ export default function Shop({products,id,fr,open}:{products:Product[];id:string
  <label>{t('Phone with country code','Téléphone avec indicatif')}<input name="buyerPhone" autoComplete="tel" type="tel" className={field} minLength={6} required/></label>
  <label>{t('Email for pickup codes','E-mail pour les codes de retrait')}<input name="buyerEmail" type="email" autoComplete="email" className={field} required/></label>
  <label><input type="checkbox" checked={other} onChange={e=>setOther(e.target.checked)}/> {t('Someone else will collect the order','Une autre personne retirera la commande')}</label>
+ <p>{t('Bring original ID matching the pickup name. Show the code after inspecting the goods. Without ID, contact support before paying. Never send a photo of your ID.','Présentez une pièce originale au nom du bénéficiaire. Montrez le code après vérification des articles. Sans pièce, contactez le support avant de payer. N’envoyez jamais de photo de votre pièce.')}</p>
  {other&&<><label>{t('Pickup person’s name','Nom du bénéficiaire')}<input name="recipientName" className={field} minLength={2} maxLength={100} required/></label>
  <label>{t('Pickup phone','Téléphone du bénéficiaire')}<input name="recipientPhone" type="tel" className={field} minLength={6} maxLength={25} required/></label></>}
  </fieldset>

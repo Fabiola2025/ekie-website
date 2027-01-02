@@ -13,7 +13,7 @@
  *   1. In-country (Cameroon → CinetPay MoMo):
  *      school + ekieFee (1.5%) + momoFee (2%) = total in XAF only
  *   2. Diaspora (US/UK/CA/EU → Flutterwave card):
- *      school + ekieFee (4%) + indicative card fee (4.8%)
+ *      school + ekieFee (3.5%) + indicative card fee (4.8%)
  *      Approximate cost in local currency shown separately
  *      (Card processor's rate is what actually gets charged.)
  *
@@ -85,7 +85,7 @@ export function computeFeesSync(
   quotedFee?: number
 ): FeeBreakdown {
   const method = paymentMethodForCountry(country);
-  const ekieFeeXaf = Math.round(schoolReceivesXaf * (method === 'momo' ? EKIE_FEE_RATE : 0.04));
+  const ekieFeeXaf = Math.round(schoolReceivesXaf * (method === 'momo' ? EKIE_FEE_RATE : 0.035));
 
   if (method === 'momo') {
     // In-country: XAF only, MoMo fee shown separately.
@@ -155,7 +155,7 @@ export async function computeFees(
   country: CountryInfo
 ): Promise<FeeBreakdown> {
   const method = paymentMethodForCountry(country);
-  const ekieFeeXaf = Math.round(schoolReceivesXaf * (method === 'momo' ? EKIE_FEE_RATE : 0.04));
+  const ekieFeeXaf = Math.round(schoolReceivesXaf * (method === 'momo' ? EKIE_FEE_RATE : 0.035));
 
   if (method === 'momo') {
     // In-country: XAF only, MoMo fee shown separately.
